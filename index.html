@@ -1,0 +1,1848 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ligações Químicas para Biologia · V23 Modelos Rigorosos</title>
+<style>
+:root{
+  --bg:#f4f8fb; --ink:#102033; --muted:#607086; --surface:#ffffff; --line:#d9e6f2;
+  --blue:#246bb2; --teal:#008c9a; --green:#0b8f64; --orange:#d97706; --purple:#6d4fd7;
+  --red:#c2410c; --soft:0 16px 44px rgba(27,60,92,.10); --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef7ff,#f8fbff 30%,#f4f8fb)}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit}
+.container{width:min(1180px,94vw);margin:auto}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:950;color:#0b355e}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:white;font-size:22px}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:800}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{padding:9px 11px;border-radius:999px;color:#334e68;font-weight:850;font-size:13px}
+.navlinks a:hover,.navlinks a.active{background:#e8f3ff;color:#0b58a0}
+.hero{padding:54px 0 28px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);box-shadow:var(--soft);border-radius:999px;padding:8px 13px;font-weight:900;color:#0b58a0;font-size:13px}
+h1{font-size:clamp(38px,5vw,68px);line-height:.98;margin:18px 0 16px;letter-spacing:-.055em;color:#0d2745}
+h2{font-size:clamp(26px,3vw,40px);line-height:1.05;margin:0 0 14px;color:#12416f;letter-spacing:-.035em}
+h3{font-size:22px;margin:0 0 8px;color:#0d2745}
+.lead{font-size:19px;line-height:1.55;color:#45576d;margin:0 0 20px}
+.hero-actions,.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:1px solid var(--line);background:#fff;color:#0b58a0;padding:12px 15px;border-radius:14px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(20,42,77,.06)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),#0ea5a3);color:white;border:0}
+.btn.green{background:#e9f9f1;color:#047857;border-color:#bbf7d0}
+.btn.orange{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--soft);padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{padding:14px;border-radius:17px;background:#f7fbff;border:1px solid var(--line)}
+.kpi strong{display:block;font-size:14px;color:var(--blue)}
+.kpi span{font-size:13px;color:var(--muted);font-weight:760}
+.section{padding:34px 0}
+.section-title{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:16px}
+.section-title p{max-width:760px;color:var(--muted);font-weight:650}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.notice{border-left:6px solid var(--orange);background:#fff8e8;border-radius:18px;padding:14px;color:#7c3b08;font-weight:760}
+.note{background:#eef9f8;border:1px solid #bfe6e2;color:#144e50;border-radius:18px;padding:14px;font-weight:760}
+.menu-panel{position:sticky;top:90px;align-self:start}
+.toc{display:grid;gap:8px;max-height:76vh;overflow:auto;padding-right:4px}
+.toc a{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#38536f;font-weight:850;font-size:13px}
+.toc a:hover{background:#eaf4ff;color:#0b58a0}
+.main-grid{display:grid;grid-template-columns:270px 1fr;gap:22px}
+.table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.table th{background:#e6f0fa;color:#143b62;text-align:left;font-size:13px;padding:11px}
+.table td{border-top:1px solid var(--line);padding:11px;vertical-align:top;font-size:14px;line-height:1.45}
+.tag{display:inline-flex;border-radius:999px;padding:5px 9px;border:1px solid var(--line);background:#f8fbff;color:#345;gap:6px;font-weight:900;font-size:12px}
+.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:#e8f3ff;color:#0b58a0;font-weight:950;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.sim{border-radius:24px;border:1px solid var(--line);background:linear-gradient(145deg,#fff,#f6fbff);padding:18px;overflow:hidden}
+.sim h3{display:flex;align-items:center;gap:8px}
+.svgbox{width:100%;min-height:250px;border-radius:22px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+svg{max-width:100%}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:900;cursor:pointer;color:#31516f}
+.chip.active{background:#0b68b6;color:#fff;border-color:#0b68b6}
+input[type=range]{width:100%;accent-color:#0b68b6}
+.diagnostic-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:18px;padding:13px;margin-bottom:10px}
+.diag-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.diag-buttons button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 9px;font-weight:900;cursor:pointer;font-size:12px}
+.diag-buttons button.selected[data-v="2"]{background:#dcfce7;color:#166534}
+.diag-buttons button.selected[data-v="1"]{background:#fef9c3;color:#854d0e}
+.diag-buttons button.selected[data-v="0"]{background:#fee2e2;color:#991b1b}
+.plan{margin-top:14px;border:1px solid #bfe2ff;background:#f0f8ff;border-radius:20px;padding:16px}
+.plan-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.plan-links a{border-radius:999px;background:#fff;border:1px solid #cfe3f7;color:#0b58a0;padding:8px 10px;font-weight:900;font-size:13px}
+.flashcards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.flash{border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px;cursor:pointer;min-height:118px;transition:.2s}
+.flash:hover{transform:translateY(-4px);box-shadow:var(--soft)}
+.flash .back{display:none;color:#43576b;margin-top:8px}
+.flash.open .back{display:block}
+.energy-readout,.readout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.readout{border:1px solid var(--line);border-radius:15px;background:#fff;padding:11px}
+.readout span{display:block;color:var(--muted);font-size:12px;font-weight:850}
+.readout strong{font-size:20px;color:#0d2745}
+.water-stage .water{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.lattice-cell{transition:.4s}
+.lattice-shear .lattice-cell.odd{transform:translateX(28px)}
+.classifier{display:grid;gap:10px}
+.wizard-step{border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px}
+.result-box{border:1px solid #bfe2ff;background:#f0f8ff;border-radius:20px;padding:16px;margin-top:12px;font-weight:850}
+.bio-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bio-panel{display:none}
+.bio-panel.active{display:block}
+.quiz-toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.quiz-item{border:1px solid var(--line);background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(20,42,77,.05)}
+.quiz-item h4{font-size:18px;margin:0 0 10px;color:#0d2745}
+.answers{display:grid;gap:8px}
+.answers button{text-align:left;border:1px solid var(--line);background:#f8fbff;border-radius:14px;padding:11px;cursor:pointer;font-weight:760}
+.answers button.correct{border-color:#22c55e;background:#dcfce7;color:#166534}
+.answers button.wrong{border-color:#ef4444;background:#fee2e2;color:#991b1b}
+.feedback{display:none;margin-top:12px;border-radius:16px;padding:12px;background:#f1f5f9;border:1px solid #dbe7f6;color:#334155;font-weight:760}
+.feedback.show{display:block}
+.footer{padding:36px 0;color:#66788f;border-top:1px solid var(--line);margin-top:40px}
+@media (max-width:980px){
+  .hero-grid,.grid-2,.grid-3,.grid-4,.main-grid{grid-template-columns:1fr}
+  .menu-panel{position:relative;top:auto}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .flashcards{grid-template-columns:1fr}
+  .nav{height:auto;padding:12px 0;align-items:flex-start;flex-direction:column}
+}
+@media (max-width:620px){
+  h1{font-size:40px}
+  .card{padding:17px}
+  .diagnostic-item{grid-template-columns:1fr}
+  .energy-readout,.readout-grid,.kpis{grid-template-columns:1fr}
+}
+
+/* ===== V17: simulações interativas para os exemplos da tabela ===== */
+.bio-sim-suite{margin-top:22px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(145deg,#ffffff,#f4fbff);box-shadow:var(--soft);padding:20px}
+.bio-sim-suite .suite-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;margin-bottom:14px}
+.bio-sim-suite .suite-head p{margin:0;color:var(--muted);font-weight:650;max-width:780px}
+.bio-sim-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.bio-sim-panel{display:none}
+.bio-sim-panel.active{display:block}
+.bio-sim-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
+.bio-sim-card{border:1px solid var(--line);background:#fff;border-radius:22px;padding:16px}
+.bio-sim-card h3{margin-bottom:8px}
+.bio-sim-card p{color:#465a70;font-weight:650;line-height:1.5}
+.bio-controls{display:grid;gap:10px;margin-top:12px}
+.bio-control{border:1px solid var(--line);border-radius:16px;background:#f8fbff;padding:12px}
+.bio-control label{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:900;color:#0d2745}
+.bio-control small{display:block;color:var(--muted);font-weight:700;margin-top:4px}
+.bio-status{border-radius:18px;background:#eef9f8;border:1px solid #bfe6e2;color:#134e4a;padding:13px;font-weight:850;line-height:1.45;margin-top:12px}
+.bio-warning{border-radius:18px;background:#fff7ed;border:1px solid #fed7aa;color:#8a3b0d;padding:13px;font-weight:800;line-height:1.45;margin-top:10px}
+.svgbox.tall{min-height:360px}
+.mini-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mini-legend span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:850;color:#40556d}
+.dot-legend{width:10px;height:10px;border-radius:50%;display:inline-block;background:#246bb2}
+.dot-legend.red{background:#e94942}.dot-legend.gold{background:#d89b31}.dot-legend.purple{background:#8b5cf6}.dot-legend.green{background:#0b8f64}
+.bio-metric{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bio-metric .readout strong{font-size:18px}
+@media (max-width:980px){.bio-sim-layout{grid-template-columns:1fr}.bio-sim-suite .suite-head{display:block}.bio-metric{grid-template-columns:1fr}}
+
+
+/* ===== V18: laboratório 3D ===== */
+.viewer3d-shell{border-radius:24px;border:1px solid var(--line);background:linear-gradient(145deg,#fff,#f6fbff);padding:14px;box-shadow:0 14px 38px rgba(20,42,77,.08)}
+.viewer3d{width:100%;height:420px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#ffffff,#edf5ff)}
+.viewer-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.viewer-toolbar .btn{padding:10px 12px}
+.viewer-toolbar label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;font-weight:850;color:#35536e}
+.lab3d-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}
+.lab3d-side{display:grid;gap:14px}
+.observe-list{margin:0;padding-left:18px;color:#44596f;font-weight:650;line-height:1.55}
+.observe-list li+li{margin-top:6px}
+.miniquiz-box{border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px}
+.miniquiz-box strong{display:block;margin-bottom:10px;color:#0d2745}
+.miniquiz-answers{display:grid;gap:8px}
+.miniquiz-answers button{text-align:left;border:1px solid var(--line);background:#f8fbff;border-radius:14px;padding:11px;cursor:pointer;font-weight:760}
+.miniquiz-answers button.correct{border-color:#22c55e;background:#dcfce7;color:#166534}
+.miniquiz-answers button.wrong{border-color:#ef4444;background:#fee2e2;color:#991b1b}
+.two-col-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lab3d-badge{display:inline-flex;gap:8px;align-items:center;border-radius:999px;background:#eef6ff;border:1px solid #dbe7f6;padding:7px 10px;font-size:12px;font-weight:950;color:#0b58a0;text-transform:uppercase;letter-spacing:.04em}
+.fallback-3d{display:grid;place-items:center;height:100%;padding:26px;text-align:center;color:#607086;font-weight:760}
+@media (max-width:980px){.lab3d-grid,.two-col-mini{grid-template-columns:1fr}.viewer3d{height:360px}}
+
+
+/* ===== V19: modo estudante/professor + checkpoints + bio 3D ===== */
+.mode-toggle{display:flex;gap:6px;background:#eef6ff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.mode-btn{border:0;border-radius:999px;background:transparent;color:#38536f;font-weight:950;font-size:12px;padding:8px 10px;cursor:pointer}
+.mode-btn.active{background:#0b68b6;color:#fff}
+.teacher-note{border:1px solid #fed7aa;background:#fff7ed;color:#7c3b08;border-radius:18px;padding:13px;font-weight:760;line-height:1.45;margin-top:12px}
+body.student .teacher-note{display:none}
+body.teacher .teacher-note{display:block}
+.checkpoint{border:1px solid #c7ddff;background:linear-gradient(145deg,#fff,#f0f7ff);border-radius:22px;padding:16px;margin-top:16px}
+.checkpoint h3{font-size:20px;margin-bottom:8px;color:#0b58a0}
+.checkpoint .cp-question{font-weight:900;color:#0d2745;margin-bottom:10px}
+.cp-answers{display:grid;gap:8px}
+.cp-answers button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px;cursor:pointer;font-weight:760}
+.cp-answers button.correct{border-color:#22c55e;background:#dcfce7;color:#166534}
+.cp-answers button.wrong{border-color:#ef4444;background:#fee2e2;color:#991b1b}
+.cp-feedback{display:none;margin-top:10px;border-radius:16px;padding:12px;background:#f1f5f9;border:1px solid #dbe7f6;color:#334155;font-weight:760}
+.cp-feedback.show{display:block}
+.bio3d-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.bio3d-viewer{width:100%;height:430px;border-radius:20px;background:radial-gradient(circle at 50% 35%,#fff,#edf5ff);overflow:hidden;border:1px solid var(--line)}
+.bio3d-card{border:1px solid var(--line);background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(20,42,77,.05)}
+.bio3d-card p{color:#465a70;font-weight:650;line-height:1.5}
+.study-stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.study-step{border:1px solid var(--line);background:#fff;border-radius:17px;padding:12px}
+.study-step strong{display:block;color:#0b58a0;font-size:13px}
+.study-step span{display:block;color:#607086;font-size:12px;font-weight:760;margin-top:4px}
+@media (max-width:980px){.mode-toggle{order:3}.bio3d-layout,.study-stepper{grid-template-columns:1fr}}
+
+
+/* ===== V21: correção de layout e organização didática do 3D ===== */
+.hero{position:relative;overflow:hidden}
+.hero .viewer3d,.hero .bio3d-viewer,.hero canvas{display:none!important}
+.hero-grid{position:relative;z-index:1}
+#lab3d,#bio3d{position:relative;z-index:2}
+.viewer3d-shell,.bio3d-layout,.lab3d-grid{position:relative;z-index:2}
+.viewer3d canvas,.bio3d-viewer canvas{max-width:100%!important;max-height:100%!important}
+.lab3d-purpose{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 16px}
+.lab3d-purpose div{border:1px solid var(--line);background:#fff;border-radius:16px;padding:11px;box-shadow:0 6px 18px rgba(20,42,77,.05)}
+.lab3d-purpose strong{display:block;color:#0b58a0;font-size:13px}
+.lab3d-purpose span{display:block;color:#607086;font-size:12px;font-weight:760;margin-top:4px}
+.structure-alert{border-left:6px solid #246bb2;background:#eef6ff;border-radius:18px;padding:14px;color:#0d315f;font-weight:780;line-height:1.45;margin:14px 0}
+.hero-objective-card{border:1px solid var(--line);background:linear-gradient(145deg,#fff,#eef8ff);border-radius:22px;padding:18px;margin-top:16px;box-shadow:var(--soft)}
+.hero-objective-card h3{margin-bottom:8px;color:#0b58a0}
+.hero-objective-card ul{margin:0;padding-left:20px;color:#465a70;font-weight:700;line-height:1.55}
+@media (max-width:980px){.lab3d-purpose{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.lab3d-purpose{grid-template-columns:1fr}}
+
+
+/* ===== V21: biomoléculas conceituais corrigidas ===== */
+.concept-svg-box{background:linear-gradient(145deg,#ffffff,#f3f9ff)}
+.concept-label{font-weight:950;fill:#0d2745}
+.concept-small{font-size:13px;font-weight:800;fill:#607086}
+.concept-base{filter:drop-shadow(0 8px 14px rgba(20,42,77,.10))}
+.concept-hbond{stroke:#f59e0b;stroke-width:5;stroke-dasharray:9 8;stroke-linecap:round}
+.concept-covalent{stroke:#0d2745;stroke-width:7;stroke-linecap:round}
+.concept-backbone{stroke:#246bb2;stroke-width:8;fill:none;stroke-linecap:round}
+.concept-card-note{fill:#eef9f8;stroke:#bfe6e2}
+.concept-surface-dot{stroke:#fff;stroke-width:3}
+.bio3d-card .note{margin-top:12px}
+
+
+/* ===== V22: modelos moleculares esquemáticos ===== */
+.concept-atom{font-size:24px;font-weight:950}
+.concept-atom.small{font-size:18px}
+.concept-o{fill:#e94942}.concept-n{fill:#246bb2}.concept-c{fill:#475569}.concept-h{fill:#0b8f64}
+.concept-bond{stroke:#334155;stroke-width:4;stroke-linecap:round}
+.concept-double1{stroke:#334155;stroke-width:3;stroke-linecap:round}
+.concept-double2{stroke:#334155;stroke-width:3;stroke-linecap:round}
+.concept-ring{fill:#ffffff;stroke:#c7ddff;stroke-width:3}
+.concept-group{fill:#ffffff;stroke:#dbe7f6;stroke-width:2}
+.concept-sidechain{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}
+.concept-chargeplus{fill:#dbeafe;stroke:#93c5fd;stroke-width:2}
+.concept-chargeminus{fill:#fee2e2;stroke:#fca5a5;stroke-width:2}
+.concept-hydrophobe{fill:#dcfce7;stroke:#86efac;stroke-width:2}
+
+
+/* ===== V23 helpers ===== */
+.concept-p{fill:#f59e0b}.concept-sugar{fill:#0ea5e9}.concept-hbond-label{fill:#b45309;font-size:12px;font-weight:900}
+.concept-subtitle{font-size:14px;font-weight:800;fill:#475569}
+.concept-residue{font-size:16px;font-weight:900;fill:#0f172a}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#top"><div class="logo">⚛</div><div>Ligações Químicas<small>para Biologia · material do anexo</small></div></a>
+    <div class="mode-toggle"><button id="studentMode" class="mode-btn active">modo estudante</button><button id="teacherMode" class="mode-btn">modo professor</button></div><nav class="navlinks">
+      <a href="#diagnostico">Diagnóstico</a><a href="#vocabulario">Vocabulário</a><a href="#lab3d">3D</a><a href="#bio3d">Bio 3D</a><a href="#ionica">Iônica</a><a href="#bio">Biologia</a><a href="#quiz">Questionário</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">🧬 V23 · biomoléculas com maior rigor estrutural</span>
+      <h1>Ligações Químicas para Biologia</h1>
+      <p class="lead">Uma trilha para reconstruir Química sem pressa. O 3D continua para moléculas pequenas, e DNA/proteínas passam a usar modelos moleculares mais rigorosos: purinas com dois anéis, pirimidinas com um anel, espinha dorsal fosfato–açúcar–base e peptídeos com cadeia principal bem definida.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#diagnostico">Começar pelo diagnóstico</a>
+        <a class="btn green" href="#menu">Abrir menu da trilha</a>
+        <a class="btn orange" href="#quiz">Ir ao questionário</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><strong>Público</strong><span>1º semestre de Biologia</span></div>
+        <div class="kpi"><strong>Tempo</strong><span>2 aulas + estudo autônomo</span></div>
+        <div class="kpi"><strong>Foco</strong><span>bases químicas sem pressa</span></div>
+        <div class="kpi"><strong>Produto</strong><span>classificar, explicar e aplicar</span></div>
+      </div>
+    </div>
+      <div class="study-stepper">
+        <div class="study-step"><strong>1. Prever</strong><span>Antes de mexer, diga o que espera observar.</span></div>
+        <div class="study-step"><strong>2. Simular</strong><span>Use controles, 3D e animações.</span></div>
+        <div class="study-step"><strong>3. Explicar</strong><span>Escreva uma frase com o conceito químico.</span></div>
+        <div class="study-step"><strong>4. Testar</strong><span>Responda ao checkpoint e leia o feedback.</span></div>
+      </div>
+
+    <div class="card">
+      <span class="pill">como usar</span>
+      <h2>Percurso em camadas</h2>
+      <p>Primeiro, garanta o vocabulário mínimo. Depois, avance para os tipos de ligação. Por fim, aplique as ideias em situações de Biologia. Se uma etapa parecer difícil, volte uma seção: isso faz parte do estudo.</p>
+      <table class="table">
+        <tr><th>Momento</th><th>O que fazer</th><th>Sinal de que posso seguir</th></tr>
+        <tr><td>Antes da aula</td><td>Responder ao diagnóstico sem consultar o texto.</td><td>Consigo identificar o que ainda não sei.</td></tr>
+        <tr><td>Durante</td><td>Ler uma seção curta, resolver a checagem e explicar em voz alta.</td><td>Uso elétron, íon, polaridade e eletronegatividade sem decorar frases prontas.</td></tr>
+        <tr><td>Depois</td><td>Refazer exercícios errados e escrever uma frase biológica para cada tipo de ligação.</td><td>Consigo justificar a resposta, não apenas marcar a alternativa.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="section">
+  <div class="container main-grid">
+    <aside class="card menu-panel">
+      <span class="pill">menu da trilha</span>
+      <div class="toc">
+        <a href="#diagnostico">2. Diagnóstico revisado</a>
+        <a href="#vocabulario">3. Vocabulário mínimo</a>
+        <a href="#porque">4. Por que átomos fazem ligações?</a>
+        <a href="#ionica">5. Ligação iônica</a>
+        <a href="#covalente">6. Ligação covalente</a>
+        <a href="#polaridade">7. Ligação polar × molécula polar</a>
+        <a href="#geometria">8. Geometria molecular</a>
+        <a href="#lab3d">8A. Laboratório 3D</a>
+        <a href="#bio3d">8B. Biomoléculas 3D</a>
+        <a href="#rotina">9. Rotina de decisão</a>
+        <a href="#rede">10. Rede cristalina</a>
+        <a href="#comparacao">11. Comparação das propriedades</a>
+        <a href="#bio">12. Conexões biológicas</a>
+        <a href="#atividades">13. Atividades guiadas</a>
+        <a href="#erros">14. Erros comuns</a>
+        <a href="#quiz">15–16. Questionário + feedback</a>
+        <a href="#checklist">17. Checklist final</a>
+        <a href="#referencias">18. Referências</a>
+      </div>
+    </aside>
+
+    <div>
+      <section id="diagnostico" class="section" style="padding-top:0">
+        <div class="section-title">
+          <div><span class="pill">2 · diagnóstico revisado</span><h2>O que preciso revisar?</h2></div>
+          <p>Marque cada item. A página gera um plano de revisão com links diretos para os tópicos correspondentes.</p>
+        </div>
+        <div class="card">
+          <div id="diagList"></div>
+          <div id="diagPlan" class="plan">
+            <strong>Plano de revisão:</strong>
+            <p>Marque os itens para receber uma sugestão de caminho.</p>
+            <div class="plan-links"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vocabulario" class="section">
+        <div class="section-title"><div><span class="pill">3 · vocabulário mínimo</span><h2>Antes das ligações</h2></div><p>Toque nos cartões para revelar a ideia simples e a conexão biológica.</p></div>
+        <div class="flashcards" id="flashcards"></div>
+        <div class="notice" style="margin-top:16px">Frase de segurança: ligação química envolve elétrons e atrações elétricas. Pergunte sempre: quem atrai quem? Os elétrons foram transferidos ou compartilhados?</div>
+      </section>
+
+      <section id="porque" class="section">
+        <div class="section-title"><div><span class="pill">4 · estabilidade</span><h2>Por que átomos fazem ligações?</h2></div><p>Átomos podem formar sistemas mais estáveis quando interagem. O octeto é um modelo útil, mas não uma lei absoluta.</p></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Ideia central</h3>
+            <p>Em uma primeira aproximação, muitos átomos tendem a ficar com uma camada de valência parecida com a dos gases nobres. Essa ideia é chamada de regra do octeto.</p>
+            <div class="notice"><strong>Cuidado conceitual:</strong> use o octeto como mapa, não como prisão. Há exceções.</div>
+            <p>O tipo de ligação depende de como os elétrons ficam distribuídos: íons com cargas opostas ou pares compartilhados de modo igual ou desigual.</p>
+          </div>
+          <div class="sim">
+            <h3>🔬 Simulação · energia e distância</h3>
+            <p>Arraste para aproximar os átomos. A região de menor energia representa maior estabilidade.</p>
+            <div class="svgbox">
+              <svg id="energySvg" viewBox="0 0 620 300" aria-label="Curva qualitativa de energia potencial">
+                <line x1="55" y1="250" x2="585" y2="250" stroke="#8aa4be" stroke-width="2"/>
+                <line x1="55" y1="35" x2="55" y2="250" stroke="#8aa4be" stroke-width="2"/>
+                <line x1="55" y1="150" x2="585" y2="150" stroke="#a9bdcf" stroke-dasharray="6 8"/>
+                <path id="energyCurve" fill="none" stroke="#246bb2" stroke-width="5" stroke-linecap="round"/>
+                <circle id="energyDot" r="10" fill="#6d4fd7" stroke="#fff" stroke-width="4"/>
+                <text x="305" y="282" text-anchor="middle" fill="#607086" font-weight="800">distância internuclear</text>
+                <text x="18" y="76" transform="rotate(-90 18 76)" fill="#607086" font-weight="800">energia potencial</text>
+              </svg>
+            </div>
+            <input id="energyRange" type="range" min="0.72" max="3.2" step="0.01" value="1.12">
+            <div class="energy-readout">
+              <div class="readout"><span>distância</span><strong id="distOut">--</strong></div>
+              <div class="readout"><span>energia</span><strong id="uOut">--</strong></div>
+              <div class="readout"><span>interpretação</span><strong id="stableOut">--</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ionica" class="section">
+        <div class="section-title"><div><span class="pill">5 · ligação iônica</span><h2>Quando surgem íons</h2></div><p>O caso típico envolve metal que perde elétrons e ametal que ganha elétrons.</p></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Exemplo central: NaCl</h3>
+            <ul>
+              <li>O sódio perde um elétron e forma Na⁺.</li>
+              <li>O cloro ganha um elétron e forma Cl⁻.</li>
+              <li>Na⁺ e Cl⁻ se atraem por terem cargas opostas.</li>
+              <li>No estado sólido, o sal forma uma rede cristalina com muitos íons organizados.</li>
+            </ul>
+            <div class="note">Conexão biológica: quando NaCl se dissolve em água, os íons ficam separados e móveis. Essa mobilidade é essencial para equilíbrio osmótico, potencial elétrico de membranas e transmissão de sinais nervosos.</div>
+          </div>
+          <div class="sim">
+            <h3>🔬 Simulação · rede, água e condução</h3>
+            <div class="choice-row"><button class="chip active" data-ionic="solid">sólido</button><button class="chip" data-ionic="water">em água</button><button class="chip" data-ionic="shear">rede deslocada</button></div>
+            <div class="svgbox"><svg id="ionicSvg" viewBox="0 0 620 330"></svg></div>
+            <div class="result-box" id="ionicText">No sólido, há íons, mas eles estão presos na rede. Por isso, em geral, não conduzem eletricidade.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="covalente" class="section">
+        <div class="section-title"><div><span class="pill">6 · ligação covalente</span><h2>Quando há compartilhamento</h2></div><p>Átomos geralmente ametais compartilham pares de elétrons. O compartilhamento pode ser equilibrado ou desigual.</p></div>
+        <div class="grid-2">
+          <div class="sim">
+            <h3>🔬 Simulação · apolar ou polar?</h3>
+            <div class="choice-row"><button class="chip active" data-bond="H-H">H–H</button><button class="chip" data-bond="O=O">O=O</button><button class="chip" data-bond="H-Cl">H–Cl</button><button class="chip" data-bond="O-H">O–H</button></div>
+            <div class="svgbox"><svg id="bondSvg" viewBox="0 0 620 310"></svg></div>
+            <div class="result-box" id="bondText"></div>
+          </div>
+          <div class="card">
+            <h3>Apolar × polar</h3>
+            <p><strong>Covalente apolar:</strong> átomos atraem o par eletrônico com intensidade igual ou muito parecida. Exemplos: H₂, O₂, N₂, Cl₂.</p>
+            <p><strong>Covalente polar:</strong> o par eletrônico é compartilhado de forma desigual. O átomo mais eletronegativo fica com carga parcial negativa.</p>
+            <div class="notice">Não confunda: ligação covalente polar é ligação dentro da molécula; ligação de hidrogênio é uma interação entre regiões polares.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="polaridade" class="section">
+        <div class="section-title"><div><span class="pill">7 · molécula polar?</span><h2>Ligação polar não significa molécula polar automaticamente</h2></div><p>A polaridade molecular depende das ligações e da geometria.</p></div>
+        <div class="sim">
+          <h3>🔬 Simulação · dipolos somam ou cancelam?</h3>
+          <div class="choice-row"><button class="chip active" data-mol="H2O">H₂O</button><button class="chip" data-mol="CO2">CO₂</button><button class="chip" data-mol="CH4">CH₄</button><button class="chip" data-mol="NH3">NH₃</button></div>
+          <div class="grid-2">
+            <div class="svgbox"><svg id="molSvg" viewBox="0 0 620 360"></svg></div>
+            <div class="card"><h3 id="molTitle"></h3><p id="molDesc"></p><div class="result-box" id="molResult"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="geometria" class="section">
+        <div class="section-title"><div><span class="pill">8 · geometria molecular</span><h2>A forma muda a polaridade</h2></div><p>Uma ligação pode ser polar, mas a molécula inteira pode ser polar ou apolar dependendo da soma dos dipolos.</p></div>
+        <table class="table">
+          <tr><th>Ideia</th><th>O que observar</th><th>Exemplo</th></tr>
+          <tr><td>Ligação polar</td><td>Existe diferença de eletronegatividade entre os átomos ligados.</td><td>Cada ligação O–H da água é polar.</td></tr>
+          <tr><td>Molécula polar</td><td>Os dipolos das ligações não se cancelam na forma da molécula.</td><td>H₂O é angular; os dipolos se somam.</td></tr>
+          <tr><td>Molécula apolar por simetria</td><td>Os dipolos podem se cancelar.</td><td>CO₂ é linear; os dipolos C=O se cancelam.</td></tr>
+          <tr><td>Geometria e biologia</td><td>A forma ajuda a prever interação com água, membranas e biomoléculas.</td><td>Regiões polares de proteínas interagem melhor com água.</td></tr>
+        </table>
+        <div class="notice" style="margin-top:14px">Feedback de estudo: se você consegue dizer por que H₂O é polar e CO₂ é apolar mesmo tendo ligações polares, então entendeu o papel da geometria.</div>
+      </section>
+
+
+      <section id="lab3d" class="section">
+        <div class="section-title">
+          <div><span class="pill">8A · laboratório 3D</span><h2>Ver a estrutura em 3D para entender polaridade e geometria</h2></div>
+          <p>Escolha um exemplo, gire a estrutura e responda à miniquestão. Nesta versão, foi adotado <strong>3Dmol.js</strong> por ser mais leve, moderno e fácil de integrar a uma página HTML didática.</p>
+        </div>
+        <div class="structure-alert">
+          <strong>Objetivo do 3D:</strong> não é decorar a imagem. É girar a estrutura para responder a uma pergunta: a forma permite ou impede o cancelamento dos dipolos? No caso do NaCl, o objetivo é perceber uma rede cristalina, não uma molécula isolada.
+        </div>
+        <div class="lab3d-purpose">
+          <div><strong>H₂O</strong><span>geometria angular → polaridade</span></div>
+          <div><strong>CO₂</strong><span>linearidade → cancelamento</span></div>
+          <div><strong>CH₄/NH₃</strong><span>simetria versus assimetria</span></div>
+          <div><strong>NaCl</strong><span>rede iônica no sólido</span></div>
+        </div>
+        <div class="lab3d-grid">
+          <div class="sim">
+            <h3>🧪 Visualização 3D interativa</h3>
+            <div class="choice-row">
+              <button class="chip active" data-mol3d="H2O">H₂O</button>
+              <button class="chip" data-mol3d="CO2">CO₂</button>
+              <button class="chip" data-mol3d="NH3">NH₃</button>
+              <button class="chip" data-mol3d="CH4">CH₄</button>
+              <button class="chip" data-mol3d="NaCl">NaCl (rede)</button>
+            </div>
+            <div class="viewer3d-shell">
+              <div id="viewer3d" class="viewer3d"></div>
+            </div>
+            <div class="viewer-toolbar">
+              <label>Representação
+                <select id="style3d" class="btn">
+                  <option value="stickball">ball & stick</option>
+                  <option value="sphere">esferas</option>
+                  <option value="line">linhas</option>
+                </select>
+              </label>
+              <label><input type="checkbox" id="spin3d"> girar automaticamente</label>
+              <button class="btn" id="reset3d">reposicionar</button>
+            </div>
+            <div class="mini-legend">
+              <span><i class="dot-legend red"></i> O / Cl</span>
+              <span><i class="dot-legend"></i> N / Na</span>
+              <span><i class="dot-legend green"></i> H</span>
+              <span><i class="dot-legend purple"></i> C</span>
+            </div>
+          </div>
+
+          <div class="lab3d-side">
+            <div class="card">
+              <span class="lab3d-badge">observe em 3D</span>
+              <h3 id="lab3dTitle">Água · H₂O</h3>
+              <p id="lab3dText">A água é angular. Girar o modelo ajuda a perceber que as ligações O–H não estão em lados opostos como no CO₂.</p>
+              <div class="two-col-mini">
+                <div class="readout"><span>geometria</span><strong id="labGeom">--</strong></div>
+                <div class="readout"><span>polaridade</span><strong id="labPol">--</strong></div>
+              </div>
+              <ul class="observe-list" id="labObserve">
+                <li>Observe se os átomos ficam em linha reta ou não.</li>
+                <li>Pergunte se os dipolos tenderiam a se cancelar.</li>
+                <li>Relacione forma e comportamento em água.</li>
+              </ul>
+              <div class="note" id="labExplain">A molécula é polar porque as ligações O–H são polares e a geometria angular impede o cancelamento dos dipolos.</div>
+            </div>
+
+            <div class="miniquiz-box">
+              <strong id="labQuestion">Ao girar H₂O, qual característica explica melhor sua polaridade?</strong>
+              <div class="miniquiz-answers" id="labAnswers"></div>
+              <div class="feedback" id="labFeedback"></div>
+            </div>
+
+            <div class="notice">
+              Dica didática: use o 3D para responder a uma pergunta conceitual clara. O objetivo não é “ver bonito”, mas perceber <strong>forma espacial</strong>, <strong>cancelamento ou soma de dipolos</strong> e, no caso de NaCl, a ideia de <strong>rede cristalina</strong> em vez de molécula isolada.
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      
+      <section id="bio3d" class="section">
+        <div class="section-title">
+          <div><span class="pill">8B · modelos moleculares rigorosos</span><h2>DNA e proteínas: modelos moleculares mais rigorosos</h2></div>
+          <p>Aqui, DNA e proteínas aparecem como modelos moleculares mais rigorosos: ainda simplificados, mas com organização estrutural mais fiel ao que você espera em Química e Bioquímica introdutórias.</p>
+        </div>
+
+        <div class="structure-alert">
+          <strong>Correção didática:</strong> para A–T, G–C, peptídeos e superfícies de proteínas, o objetivo é usar <strong>modelos moleculares esquemáticos</strong> com heteroátomos, ligações e grupos laterais reconhecíveis. Assim, você vê a química essencial sem cair em um amontoado ilegível de átomos.
+        </div>
+
+        <div class="bio3d-layout">
+          <div class="sim">
+            <h3>🧬 Modelo molecular esquemático interativo</h3>
+            <div class="choice-row">
+              <button class="chip active" data-bioconcept="at">Par A–T</button>
+              <button class="chip" data-bioconcept="gc">Par G–C</button>
+              <button class="chip" data-bioconcept="peptide">Peptídeo</button>
+              <button class="chip" data-bioconcept="surface">Proteína anfipática</button>
+            </div>
+
+            <div class="svgbox tall concept-svg-box">
+              <svg id="bioConceptSvg" viewBox="0 0 820 470" aria-label="Representação conceitual de biomoléculas"></svg>
+            </div>
+
+            <div class="mini-legend">
+              <span><i class="dot-legend"></i> região positiva / doadora</span>
+              <span><i class="dot-legend red"></i> região negativa / aceptora</span>
+              <span><i class="dot-legend gold"></i> ligação de H</span>
+              <span><i class="dot-legend green"></i> região apolar</span>
+            </div>
+          </div>
+
+          <div class="lab3d-side">
+            <div class="bio3d-card">
+              <span class="lab3d-badge">modelo molecular</span>
+              <h3 id="bioConceptTitle">Par A–T</h3>
+              <p id="bioConceptText">Mostra adenina como purina, timina como pirimidina e duas ligações de hidrogênio entre doadores e aceptores corretos.</p>
+              <div class="note" id="bioConceptExplain">No DNA, não diga que tudo é mantido apenas por ligações de hidrogênio: a espinha dorsal é covalente e o pareamento entre bases envolve ligações de hidrogênio.</div>
+              <div class="teacher-note"><strong>Nota ao professor:</strong> este módulo corrige a representação atomística anterior. Para estruturas reais, pode-se usar PDB/NGL/Mol*, mas para 1º semestre este esquema é mais legível e menos enganoso.</div>
+            </div>
+
+            <div class="miniquiz-box">
+              <strong id="bioConceptQuestion">No par A–T, o que representam as linhas tracejadas?</strong>
+              <div class="miniquiz-answers" id="bioConceptAnswers"></div>
+              <div class="feedback" id="bioConceptFeedback"></div>
+            </div>
+
+            <div class="notice">
+              Regra da V23: <strong>moléculas pequenas e rede iônica</strong> continuam em 3D; <strong>DNA e proteínas introdutórios</strong> aparecem como modelos moleculares simplificados, porém com maior fidelidade estrutural e melhor leitura química.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rotina" class="section">
+        <div class="section-title"><div><span class="pill">9 · rotina de decisão</span><h2>Como classificar sem se perder</h2></div><p>Use a sequência para decidir entre iônica, covalente apolar e covalente polar.</p></div>
+        <div class="grid-2">
+          <div class="card">
+            <ol>
+              <li>Veja os elementos: metal + ametal sugere composto iônico; ametal + ametal sugere covalente.</li>
+              <li>Pergunte se há formação de íons.</li>
+              <li>Se for covalente, compare a eletronegatividade.</li>
+              <li>Átomos iguais ou semelhantes tendem a formar ligação covalente apolar.</li>
+              <li>Atração desigual pelos elétrons indica covalente polar.</li>
+              <li>Para a molécula inteira, observe a geometria.</li>
+              <li>Relacione com propriedades: solubilidade, condução, fusão e interação com água.</li>
+            </ol>
+          </div>
+          <div class="sim">
+            <h3>🔬 Simulação · classificador guiado</h3>
+            <select id="classifySelect" class="btn">
+              <option value="NaCl">NaCl</option><option value="MgO">MgO</option><option value="O2">O₂</option><option value="HCl">HCl</option><option value="H2O">H₂O</option><option value="CO2">CO₂</option><option value="CH4">CH₄</option><option value="NH3">NH₃</option>
+            </select>
+            <div id="classifyResult" class="result-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rede" class="section">
+        <div class="section-title"><div><span class="pill">10 · rede cristalina</span><h2>Estrutura e propriedades</h2></div><p>Em compostos iônicos sólidos, muitos cátions e ânions se organizam em arranjo repetitivo. Não são moléculas isoladas.</p></div>
+        <table class="table">
+          <tr><th>Característica da rede</th><th>Consequência observável</th><th>Como explicar</th></tr>
+          <tr><td>Íons de cargas opostas se repetem no espaço.</td><td>Sólidos cristalinos.</td><td>Organização regular, não moléculas soltas.</td></tr>
+          <tr><td>Atrações eletrostáticas fortes mantêm a rede.</td><td>Pontos de fusão geralmente altos.</td><td>É preciso muita energia para separar muitos íons.</td></tr>
+          <tr><td>Íons ficam presos no sólido.</td><td>Baixa condução elétrica no estado sólido.</td><td>Há cargas, mas elas não se deslocam livremente.</td></tr>
+          <tr><td>Íons móveis quando fundidos ou dissolvidos.</td><td>Conduzem no líquido fundido ou em solução.</td><td>Cargas móveis permitem corrente.</td></tr>
+          <tr><td>Camadas deslocadas aproximam cargas iguais.</td><td>Duros, mas quebradiços.</td><td>A repulsão pode romper a rede.</td></tr>
+        </table>
+        <div class="notice" style="margin-top:14px">Rigor importante: dizer que NaCl é “uma molécula” é uma simplificação inadequada para o sólido. Use “rede cristalina iônica formada por Na⁺ e Cl⁻”.</div>
+      </section>
+
+      <section id="comparacao" class="section">
+        <div class="section-title"><div><span class="pill">11 · propriedades</span><h2>Comparação das propriedades</h2></div></div>
+        <table class="table">
+          <tr><th>Tipo</th><th>Partículas predominantes</th><th>Água</th><th>Eletricidade</th><th>Exemplos</th></tr>
+          <tr><td>Iônica</td><td>Íons em rede cristalina no sólido.</td><td>Muitos sais dissolvem porque a água estabiliza íons.</td><td>Sólido: geralmente não. Fundido ou em solução: sim.</td><td>NaCl, MgO, KBr, CaF₂</td></tr>
+          <tr><td>Covalente apolar</td><td>Moléculas sem dipolo permanente importante.</td><td>Baixa solubilidade em água; melhor em solventes apolares.</td><td>Geralmente não conduz.</td><td>O₂, N₂, Cl₂, CH₄</td></tr>
+          <tr><td>Covalente polar</td><td>Moléculas ou ligações com polos parciais.</td><td>Pode dissolver em água, dependendo da estrutura.</td><td>Geralmente não conduz no estado puro.</td><td>H₂O, HCl, NH₃, HF</td></tr>
+        </table>
+      </section>
+
+      <section id="bio" class="section">
+        <div class="section-title"><div><span class="pill">12 · conexões biológicas</span><h2>Água, membranas e biomoléculas</h2></div><p>As simulações abaixo retomam as três figuras do material: hidratação de íons, bicamada lipídica e ligações de hidrogênio.</p></div>
+        <div class="sim">
+          <div class="bio-tabs"><button class="chip active" data-bio="hydration">Figura 1 · água e íons</button><button class="chip" data-bio="membrane">Figura 2 · membrana</button><button class="chip" data-bio="hbond">Figura 3 · ligação de H</button></div>
+          <div id="bio-hydration" class="bio-panel active"><div class="svgbox"><svg id="hydrationSvg" viewBox="0 0 760 360"></svg></div><div class="result-box">A água é polar: Oδ⁻ orienta-se para cátions como Na⁺; Hδ⁺ orienta-se para ânions como Cl⁻. Sais dissolvidos liberam íons importantes para equilíbrio osmótico, atividade elétrica de neurônios e contração muscular.</div></div>
+          <div id="bio-membrane" class="bio-panel"><div class="svgbox"><svg id="membraneSvg" viewBox="0 0 760 360"></svg></div><div class="result-box">Cabeças polares voltam-se para água; caudas apolares formam o interior da bicamada. Íons precisam de canais ou transportadores; O₂ e CO₂ atravessam com mais facilidade.</div></div>
+          <div id="bio-hbond" class="bio-panel"><div class="svgbox"><svg id="hbondSvg" viewBox="0 0 760 360"></svg></div><div class="result-box">Linhas sólidas representam ligações covalentes dentro da molécula; linhas tracejadas representam ligações de hidrogênio entre regiões polares. Elas ajudam a estabilizar água, DNA e proteínas.</div></div>
+        </div>
+        <table class="table" style="margin-top:16px">
+          <tr><th>Situação biológica</th><th>Ideia química envolvida</th><th>Como explicar em uma frase</th></tr>
+          <tr><td>Soro fisiológico</td><td>Íons em água polar</td><td>Na⁺ e Cl⁻ ficam hidratados por interações íon–dipolo.</td></tr>
+          <tr><td>Impulso nervoso</td><td>Íons móveis e membrana</td><td>Diferenças de concentração de Na⁺ e K⁺ ajudam a gerar sinais elétricos.</td></tr>
+          <tr><td>Membrana plasmática</td><td>Regiões polares e apolares</td><td>A bicamada separa meios aquosos e dificulta a passagem direta de íons.</td></tr>
+          <tr><td>Respiração celular</td><td>Moléculas pequenas apolares</td><td>O₂ atravessa membranas melhor que partículas carregadas.</td></tr>
+          <tr><td>DNA</td><td>Ligações de hidrogênio</td><td>Bases nitrogenadas se reconhecem por interações específicas e reversíveis.</td></tr>
+          <tr><td>Proteínas</td><td>Grupos polares, apolares e carregados</td><td>A distribuição desses grupos influencia dobra, solubilidade e interação com água.</td></tr>
+        </table>
+
+        <div class="bio-sim-suite" id="simulacoes-tabela">
+          <div class="suite-head">
+            <div>
+              <span class="pill">V17 · simulações da tabela</span>
+              <h2>Simule cada situação biológica</h2>
+            </div>
+            <p>Escolha um exemplo da tabela e ajuste os controles. A simulação mostra o fenômeno químico por trás da frase explicativa.</p>
+          </div>
+
+          <div class="bio-sim-tabs">
+            <button class="chip active" data-biosim="soro">Soro fisiológico</button>
+            <button class="chip" data-biosim="nervo">Impulso nervoso</button>
+            <button class="chip" data-biosim="membrana2">Membrana plasmática</button>
+            <button class="chip" data-biosim="resp">Respiração celular</button>
+            <button class="chip" data-biosim="dna">DNA</button>
+            <button class="chip" data-biosim="prot">Proteínas</button>
+          </div>
+
+          <div class="bio-sim-panel active" id="biosim-soro">
+            <div class="bio-sim-layout">
+              <div class="svgbox tall"><svg id="soroSvg" viewBox="0 0 760 430"></svg></div>
+              <div class="bio-sim-card">
+                <h3>Soro fisiológico · íons em água polar</h3>
+                <p>Na⁺ e Cl⁻ ficam hidratados por interações íon–dipolo. A água orienta Oδ⁻ para cátions e Hδ⁺ para ânions.</p>
+                <div class="bio-controls">
+                  <div class="bio-control"><label>Concentração de NaCl <strong id="soroConcOut">0,9%</strong></label><input id="soroConc" type="range" min="0" max="2" step="0.1" value="0.9"><small>Quanto mais íons livres, maior a tendência de condução elétrica da solução.</small></div>
+                  <div class="bio-control"><label>Agitação térmica <strong id="soroTempOut">média</strong></label><input id="soroTemp" type="range" min="0" max="2" step="1" value="1"><small>A agitação aumenta o movimento, mas a orientação da água em torno dos íons continua importante.</small></div>
+                </div>
+                <div class="bio-metric">
+                  <div class="readout"><span>íons móveis</span><strong id="soroIonOut">--</strong></div>
+                  <div class="readout"><span>hidratação</span><strong id="soroHydOut">--</strong></div>
+                  <div class="readout"><span>condução</span><strong id="soroCondOut">--</strong></div>
+                </div>
+                <div class="bio-status" id="soroStatus"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bio-sim-panel" id="biosim-nervo">
+            <div class="bio-sim-layout">
+              <div class="svgbox tall"><svg id="nervoSvg" viewBox="0 0 760 430"></svg></div>
+              <div class="bio-sim-card">
+                <h3>Impulso nervoso · íons móveis e membrana</h3>
+                <p>Diferenças de concentração de Na⁺ e K⁺ ajudam a gerar sinais elétricos. O sinal depende da membrana e de canais iônicos, não de íons “virando eletricidade” sozinhos.</p>
+                <div class="bio-controls">
+                  <div class="bio-control"><label>Abertura de canais de Na⁺ <strong id="naOut">45%</strong></label><input id="naOpen" type="range" min="0" max="100" step="5" value="45"><small>Mais canais abertos permitem maior entrada simulada de Na⁺.</small></div>
+                  <div class="bio-control"><label>Abertura de canais de K⁺ <strong id="kOut">25%</strong></label><input id="kOpen" type="range" min="0" max="100" step="5" value="25"><small>Mais canais abertos permitem maior saída simulada de K⁺.</small></div>
+                </div>
+                <div class="bio-metric">
+                  <div class="readout"><span>entrada Na⁺</span><strong id="naFluxOut">--</strong></div>
+                  <div class="readout"><span>saída K⁺</span><strong id="kFluxOut">--</strong></div>
+                  <div class="readout"><span>potencial</span><strong id="potOut">--</strong></div>
+                </div>
+                <div class="bio-status" id="nervoStatus"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bio-sim-panel" id="biosim-membrana2">
+            <div class="bio-sim-layout">
+              <div class="svgbox tall"><svg id="mem2Svg" viewBox="0 0 760 430"></svg></div>
+              <div class="bio-sim-card">
+                <h3>Membrana plasmática · regiões polares e apolares</h3>
+                <p>A bicamada separa meios aquosos. O interior apolar dificulta a passagem direta de íons, mas moléculas pequenas apolares atravessam com mais facilidade.</p>
+                <div class="bio-controls">
+                  <div class="bio-control"><label>Partícula <strong id="particleOut">O₂</strong></label><select id="particleSelect" class="btn"><option value="O2">O₂ · pequena apolar</option><option value="CO2">CO₂ · pequena pouco polar/apolar no conjunto</option><option value="H2O">H₂O · polar pequena</option><option value="Na">Na⁺ · íon carregado</option><option value="Cl">Cl⁻ · íon carregado</option></select><small>Compare carga, polaridade e interação com o interior lipídico.</small></div>
+                  <div class="bio-control"><label>Canal/transportador <strong id="channelOut">fechado</strong></label><input id="channelOpen" type="range" min="0" max="1" step="1" value="0"><small>Íons atravessam melhor quando há canal ou transportador.</small></div>
+                </div>
+                <div class="bio-metric">
+                  <div class="readout"><span>polaridade/carga</span><strong id="polChargeOut">--</strong></div>
+                  <div class="readout"><span>barreira</span><strong id="barrierOut">--</strong></div>
+                  <div class="readout"><span>passagem</span><strong id="passOut">--</strong></div>
+                </div>
+                <div class="bio-status" id="mem2Status"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bio-sim-panel" id="biosim-resp">
+            <div class="bio-sim-layout">
+              <div class="svgbox tall"><svg id="respSvg" viewBox="0 0 760 430"></svg></div>
+              <div class="bio-sim-card">
+                <h3>Respiração celular · moléculas pequenas apolares</h3>
+                <p>O₂ atravessa membranas melhor que partículas carregadas. CO₂ também passa com relativa facilidade por ser pequeno e globalmente apolar, embora participe de equilíbrios em meio aquoso.</p>
+                <div class="bio-controls">
+                  <div class="bio-control"><label>Gradiente de concentração <strong id="gradOut">médio</strong></label><input id="gradRange" type="range" min="0" max="100" step="5" value="55"><small>Maior gradiente aumenta a difusão simulada.</small></div>
+                  <div class="bio-control"><label>Molécula <strong id="gasOut">O₂</strong></label><select id="gasSelect" class="btn"><option value="O2">O₂</option><option value="CO2">CO₂</option><option value="Na">Na⁺</option></select><small>Compare molécula pequena apolar com íon carregado.</small></div>
+                </div>
+                <div class="bio-metric">
+                  <div class="readout"><span>tamanho</span><strong id="sizeOut">--</strong></div>
+                  <div class="readout"><span>carga</span><strong id="chargeOut">--</strong></div>
+                  <div class="readout"><span>fluxo</span><strong id="fluxOut">--</strong></div>
+                </div>
+                <div class="bio-status" id="respStatus"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bio-sim-panel" id="biosim-dna">
+            <div class="bio-sim-layout">
+              <div class="svgbox tall"><svg id="dnaSvg" viewBox="0 0 760 430"></svg></div>
+              <div class="bio-sim-card">
+                <h3>DNA · ligações de hidrogênio</h3>
+                <p>Bases nitrogenadas se reconhecem por interações específicas e reversíveis. A espinha dorsal do DNA é covalente; o pareamento entre bases envolve ligações de hidrogênio.</p>
+                <div class="bio-controls">
+                  <div class="bio-control"><label>Par de bases <strong id="baseOut">A–T</strong></label><select id="basePair" class="btn"><option value="AT">A–T · 2 ligações de H</option><option value="GC">G–C · 3 ligações de H</option><option value="mismatch">pareamento incorreto</option></select><small>Mais ligações de H aumentam a estabilidade relativa do pareamento.</small></div>
+                  <div class="bio-control"><label>Temperatura/agitação <strong id="dnaTempOut">média</strong></label><input id="dnaTemp" type="range" min="0" max="100" step="5" value="35"><small>Agitação maior dificulta interações fracas.</small></div>
+                </div>
+                <div class="bio-metric">
+                  <div class="readout"><span>ligações H</span><strong id="hbondsOut">--</strong></div>
+                  <div class="readout"><span>especificidade</span><strong id="specOut">--</strong></div>
+                  <div class="readout"><span>estabilidade</span><strong id="dnaStableOut">--</strong></div>
+                </div>
+                <div class="bio-status" id="dnaStatus"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bio-sim-panel" id="biosim-prot">
+            <div class="bio-sim-layout">
+              <div class="svgbox tall"><svg id="protSvg" viewBox="0 0 760 430"></svg></div>
+              <div class="bio-sim-card">
+                <h3>Proteínas · grupos polares, apolares e carregados</h3>
+                <p>A distribuição desses grupos influencia dobra, solubilidade e interação com água. A estrutura não depende de um único tipo de ligação.</p>
+                <div class="bio-controls">
+                  <div class="bio-control"><label>pH relativo <strong id="phOut">neutro</strong></label><input id="phRange" type="range" min="0" max="100" step="5" value="50"><small>Mudanças de pH alteram cargas de alguns grupos laterais.</small></div>
+                  <div class="bio-control"><label>Ambiente <strong id="envOut">aquoso</strong></label><select id="envSelect" class="btn"><option value="water">aquoso</option><option value="membrane">interior de membrana</option><option value="salt">alta força iônica</option></select><small>O ambiente favorece ou desfavorece interações específicas.</small></div>
+                </div>
+                <div class="bio-metric">
+                  <div class="readout"><span>hidrofóbico</span><strong id="hydrophobOut">--</strong></div>
+                  <div class="readout"><span>cargas</span><strong id="protChargeOut">--</strong></div>
+                  <div class="readout"><span>solubilidade</span><strong id="protSolOut">--</strong></div>
+                </div>
+                <div class="bio-status" id="protStatus"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+      <section id="checkpoints-v19" class="section">
+        <div class="section-title">
+          <div><span class="pill">V19 · checkpoints distribuídos</span><h2>Antes do questionário final: teste os pontos críticos</h2></div>
+          <p>Essas miniquestões aparecem antes do bloco de atividades para reforçar os erros mais comuns da trilha.</p>
+        </div>
+        <div class="grid-3">
+          <div class="checkpoint">
+            <h3>Rede iônica</h3>
+            <div class="cp-question">No NaCl sólido, por que geralmente não há boa condução elétrica?</div>
+            <div class="cp-answers"><button data-correct="false">Porque não existem cargas.</button><button data-correct="true">Porque os íons existem, mas estão presos na rede.</button><button data-correct="false">Porque é uma molécula apolar.</button></div>
+            <div class="cp-feedback">Ter carga não basta: para conduzir, as cargas precisam se mover. No sólido iônico, os íons ficam presos na rede cristalina.</div>
+          </div>
+          <div class="checkpoint">
+            <h3>Polaridade</h3>
+            <div class="cp-question">Por que CO₂ é apolar no conjunto, apesar de ter ligações C=O polares?</div>
+            <div class="cp-answers"><button data-correct="false">Porque C=O não é ligação química.</button><button data-correct="true">Porque a geometria linear cancela os dipolos.</button><button data-correct="false">Porque CO₂ é iônico.</button></div>
+            <div class="cp-feedback">Ligação polar e molécula polar são decisões diferentes. Em CO₂, os dipolos ficam opostos e se cancelam.</div>
+          </div>
+          <div class="checkpoint">
+            <h3>Membrana</h3>
+            <div class="cp-question">Por que Na⁺ precisa de canal ou transportador para atravessar a bicamada?</div>
+            <div class="cp-answers"><button data-correct="true">Porque é carregado e atravessa mal o interior apolar.</button><button data-correct="false">Porque é uma molécula apolar grande.</button><button data-correct="false">Porque não interage com água.</button></div>
+            <div class="cp-feedback">Íons carregados são hidratados e têm dificuldade de atravessar diretamente o interior apolar da membrana.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="atividades" class="section">
+        <div class="section-title"><div><span class="pill">13 · atividades guiadas</span><h2>Estudo ativo</h2></div></div>
+        <div class="grid-3">
+          <div class="card"><h3>Cartões de classificação</h3><p>Classifique NaCl, MgO, O₂, N₂, HCl, H₂O, CO₂, CH₄ e NH₃. Escreva uma justificativa de uma linha.</p></div>
+          <div class="card"><h3>Água, sal e óleo</h3><p>Explique por que NaCl pode se dissolver em água e por que óleo não se mistura bem com água. Use íon, polar, apolar e interação.</p></div>
+          <div class="card"><h3>Mapa do erro</h3><p>Escolha uma alternativa errada e explique por que ela parece tentadora. Transforme erro em ferramenta de estudo.</p></div>
+        </div>
+      </section>
+
+      <section id="erros" class="section">
+        <div class="section-title"><div><span class="pill">14 · erros comuns</span><h2>Como corrigir</h2></div></div>
+        <table class="table">
+          <tr><th>Erro comum</th><th>Correção curta</th></tr>
+          <tr><td>Dizer que todo composto covalente polar é molécula polar.</td><td>A geometria pode cancelar dipolos, como em CO₂.</td></tr>
+          <tr><td>Chamar NaCl sólido de molécula simples.</td><td>No sólido, fale em rede cristalina iônica.</td></tr>
+          <tr><td>Achar que composto iônico sempre conduz.</td><td>No sólido, íons não se movem; em solução ou fundido, podem conduzir.</td></tr>
+          <tr><td>Usar apenas a fórmula para decidir polaridade.</td><td>Considere a forma da molécula.</td></tr>
+          <tr><td>Tratar “semelhante dissolve semelhante” como lei absoluta.</td><td>É uma regra inicial; energia, tamanho, forma e interações específicas também importam.</td></tr>
+          <tr><td>Confundir ligação de hidrogênio com covalente.</td><td>Ligação de hidrogênio é interação entre regiões polares, não ligação covalente H–O ou H–N.</td></tr>
+        </table>
+      </section>
+
+      <section id="quiz" class="section">
+        <div class="section-title"><div><span class="pill">15–16 · questionário</span><h2>26 questões com feedback formativo</h2></div><p>Clique em uma alternativa. A página indica acerto ou erro e mostra a devolutiva para revisar o raciocínio.</p></div>
+        <div class="card">
+          <div class="quiz-toolbar"><strong id="scoreBox">Pontuação: 0/26</strong><button class="btn" id="resetQuiz">Reiniciar questionário</button></div>
+          <div id="quizList"></div>
+        </div>
+      </section>
+
+      <section id="checklist" class="section">
+        <div class="section-title"><div><span class="pill">17 · checklist final</span><h2>Ao terminar a trilha</h2></div></div>
+        <div class="card">
+          <ul>
+            <li>explicar por que elétrons de valência importam nas ligações;</li>
+            <li>diferenciar cátion, ânion, molécula e rede cristalina;</li>
+            <li>classificar NaCl, MgO, O₂, HCl, H₂O, CO₂, CH₄ e NH₃;</li>
+            <li>usar geometria para explicar H₂O polar e CO₂ apolar;</li>
+            <li>relacionar rede cristalina com ponto de fusão, dureza, fragilidade e condução;</li>
+            <li>explicar por que NaCl sólido não conduz, mas NaCl em água pode conduzir;</li>
+            <li>relacionar polaridade com água, sais, membranas e biomoléculas.</li>
+          </ul>
+          <div class="notice">Frase de saída: se você consegue explicar a diferença entre NaCl, O₂ e H₂O usando elétrons, cargas e polaridade, você já tem a base necessária para avançar em Química aplicada à Biologia.</div>
+        </div>
+      </section>
+
+      <section id="referencias" class="section">
+        <div class="section-title"><div><span class="pill">18 · referências</span><h2>Referências de apoio</h2></div></div>
+        <div class="card">
+          <p>ATKINS; JONES; LAVERMAN. <em>Princípios de Química</em>. 7. ed. Bookman, 2018.</p>
+          <p>BROWN et al. <em>Química: A Ciência Central</em>. 13. ed. Pearson, 2016.</p>
+          <p>CHANG; GOLDSBY. <em>Química</em>. 11. ed. AMGH, 2013.</p>
+          <p>KOTZ et al. <em>Química Geral e Reações Químicas</em>. 9. ed. Cengage Learning, 2016.</p>
+          <p>ZUMDAHL; ZUMDAHL. <em>Chemistry</em>. 10th ed. Cengage Learning, 2018.</p>
+          <p>CAMPBELL et al. <em>Biologia</em>; NELSON; COX. <em>Princípios de Bioquímica de Lehninger</em>; ALBERTS et al. <em>Biologia Molecular da Célula</em>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">Trilha interativa produzida a partir do material anexado. Página independente, sem pasta assets.</div>
+</footer>
+
+<script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+<script>
+const QUESTIONS = [{"n": 1, "level": "Nível 1 · aquecimento conceitual", "q": "A ligação iônica é melhor descrita como:", "opts": ["compartilhamento igual de elétrons entre ametais.", "transferência significativa de elétrons e atração entre íons de cargas opostas.", "atração entre moléculas apolares.", "compartilhamento de prótons entre átomos.", "formação obrigatória de moléculas diatômicas."], "ans": 1, "fb": "Forma íons de cargas opostas que se atraem. Se errou, desenhe Na → Na⁺ e Cl → Cl⁻, marcando que a atração ocorre depois da formação dos íons."}, {"n": 2, "level": "Nível 1 · aquecimento conceitual", "q": "Qual substância é exemplo típico de composto iônico?", "opts": ["H₂", "O₂", "NaCl", "CH₄", "Cl₂"], "ans": 2, "fb": "NaCl combina metal e ametal e forma rede iônica. Revise a diferença entre fórmula mínima e molécula: no sólido, NaCl representa uma proporção na rede."}, {"n": 3, "level": "Nível 1 · aquecimento conceitual", "q": "Em uma ligação covalente apolar, os elétrons são:", "opts": ["transferidos completamente.", "compartilhados de forma aproximadamente igual.", "removidos do núcleo.", "localizados apenas no átomo menos eletronegativo.", "convertidos em íons livres."], "ans": 1, "fb": "Apolar indica compartilhamento aproximadamente equilibrado. Procure átomos iguais ou eletronegatividades próximas antes de decidir que uma ligação é apolar."}, {"n": 4, "level": "Nível 1 · aquecimento conceitual", "q": "A ligação H–Cl é polar porque:", "opts": ["o hidrogênio é metal.", "o cloro atrai mais fortemente o par de elétrons.", "os dois átomos têm a mesma eletronegatividade.", "há transferência total de elétrons.", "a molécula é uma rede cristalina."], "ans": 1, "fb": "Cl é mais eletronegativo que H. Escreva a frase: o par eletrônico fica mais deslocado para o cloro, gerando Hδ⁺ e Clδ⁻."}, {"n": 5, "level": "Nível 1 · aquecimento conceitual", "q": "No estado sólido, compostos iônicos geralmente não conduzem eletricidade porque:", "opts": ["não possuem cargas elétricas.", "seus íons não estão livres para se mover.", "suas moléculas são apolares.", "seus elétrons são sempre compartilhados igualmente.", "são sempre gases."], "ans": 1, "fb": "Condução exige partículas carregadas móveis. Separe duas ideias: ter carga não basta; é preciso que a carga possa se deslocar."}, {"n": 6, "level": "Nível 1 · aquecimento conceitual", "q": "A eletronegatividade é importante para prever:", "opts": ["a massa do núcleo.", "a tendência de atrair elétrons em uma ligação.", "o número de nêutrons sempre.", "a cor obrigatória da substância.", "a temperatura ambiente universal."], "ans": 1, "fb": "Eletronegatividade mede atração por elétrons na ligação. Volte ao vocabulário e faça uma definição em uma linha, usando “atrair elétrons compartilhados”."}, {"n": 7, "level": "Nível 2 · aplicação", "q": "Uma molécula pode ter ligações polares e ser apolar quando:", "opts": ["possui apenas metais.", "os dipolos de ligação se cancelam pela geometria.", "todos os elétrons são transferidos.", "está dissolvida em água.", "forma sempre íons livres."], "ans": 1, "fb": "Geometria simétrica pode cancelar dipolos. Desenhe setas de dipolo; se as setas se anulam pela forma, a molécula pode ser apolar."}, {"n": 8, "level": "Nível 2 · aplicação", "q": "A água é considerada molécula polar principalmente porque:", "opts": ["é linear e simétrica.", "suas ligações O–H são apolares.", "tem geometria angular e ligações O–H polares.", "é formada por metal e ametal.", "não apresenta elétrons de valência."], "ans": 2, "fb": "Água é angular e tem ligações O–H polares. Compare com CO₂: a água é angular, então os dipolos não se cancelam completamente."}, {"n": 9, "level": "Nível 2 · aplicação", "q": "Qual alternativa apresenta apenas substâncias covalentes apolares?", "opts": ["NaCl e MgO", "HCl e HF", "H₂ e Cl₂", "H₂O e NH₃", "KBr e CaF₂"], "ans": 2, "fb": "H₂ e Cl₂ têm átomos iguais. Quando os átomos são iguais, a diferença de eletronegatividade é nula e a ligação tende a ser apolar."}, {"n": 10, "level": "Nível 2 · aplicação", "q": "Em MgO, a classificação mais adequada é:", "opts": ["covalente apolar.", "covalente polar molecular.", "iônica.", "metálica pura.", "ligação de hidrogênio apenas."], "ans": 2, "fb": "Mg é metal e O é ametal; MgO é iônico no nível introdutório. Use a rotina: metal + ametal costuma indicar formação de íons e rede cristalina."}, {"n": 11, "level": "Nível 2 · aplicação", "q": "Para classificar a polaridade de uma molécula, além da polaridade das ligações, deve-se considerar:", "opts": ["somente o nome popular.", "a geometria molecular.", "apenas a massa do recipiente.", "a cor da substância.", "a posição do elemento no alfabeto."], "ans": 1, "fb": "A forma molecular define soma ou cancelamento de dipolos. Releia o tópico de geometria: polaridade de ligação e polaridade da molécula são decisões diferentes."}, {"n": 12, "level": "Nível 2 · aplicação", "q": "CO₂ é usualmente classificado como molécula apolar porque:", "opts": ["não tem ligações químicas.", "as ligações C=O são apolares.", "é linear e os dipolos das ligações C=O se cancelam.", "é um sal iônico.", "conduz eletricidade em água pura."], "ans": 2, "fb": "CO₂ é linear; os dipolos C=O se cancelam. Faça um esquema O=C=O com duas setas opostas do mesmo tamanho para visualizar o cancelamento."}, {"n": 13, "level": "Nível 3 · conexões com Biologia", "q": "Íons como Na⁺ e K⁺ são importantes em células porque:", "opts": ["são sempre apolares.", "podem contribuir para diferenças elétricas através de membranas.", "formam apenas moléculas gasosas.", "não interagem com água.", "não possuem carga."], "ans": 1, "fb": "Gradientes de íons participam de fenômenos elétricos em membranas. Associe impulso nervoso a diferenças de concentração e permeabilidade seletiva de canais iônicos."}, {"n": 14, "level": "Nível 3 · conexões com Biologia", "q": "A água dissolve muitos sais porque:", "opts": ["é apolar.", "suas regiões parcialmente carregadas interagem com íons.", "não possui ligações covalentes.", "transforma todos os átomos em metais.", "cancela a existência de cargas."], "ans": 1, "fb": "A água polar estabiliza íons por interações íon–dipolo. Use a Figura 1: oxigênio aponta para cátions; hidrogênios apontam para ânions."}, {"n": 15, "level": "Nível 3 · conexões com Biologia", "q": "O interior lipídico de membranas tende a favorecer a passagem de moléculas pequenas e apolares porque:", "opts": ["é um ambiente predominantemente apolar.", "é uma rede cristalina iônica.", "contém apenas NaCl sólido.", "impede todas as interações químicas.", "tem sempre alta condutividade elétrica."], "ans": 0, "fb": "O interior lipídico é predominantemente apolar. Use a Figura 2: íons e moléculas polares precisam de ajuda; moléculas pequenas apolares passam mais facilmente."}, {"n": 16, "level": "Nível 3 · conexões com Biologia", "q": "Ligações de hidrogênio são importantes em sistemas biológicos porque:", "opts": ["substituem todos os tipos de ligação covalente.", "ajudam a estabilizar interações envolvendo água e biomoléculas polares.", "ocorrem apenas entre metais.", "são idênticas à ligação iônica em uma rede de NaCl.", "não dependem de polaridade."], "ans": 1, "fb": "Ligações de hidrogênio estabilizam água, proteínas, DNA e outras estruturas. Não trate ligação de hidrogênio como ligação covalente; ela é uma interação entre regiões polares."}, {"n": 17, "level": "Nível 3 · conexões com Biologia", "q": "Ao comparar O₂ e H₂O, é correto afirmar que:", "opts": ["O₂ é iônico e H₂O é metálica.", "O₂ tem ligação entre átomos iguais; H₂O tem ligações O–H polares e molécula polar.", "ambas são redes cristalinas iônicas.", "ambas conduzem eletricidade no estado puro por íons livres.", "nenhuma possui elétrons de valência."], "ans": 1, "fb": "O₂ é apolar; H₂O é polar. Compare os critérios: O₂ tem átomos iguais; H₂O tem ligações polares e geometria angular."}, {"n": 18, "level": "Nível 3 · conexões com Biologia", "q": "A frase “semelhante dissolve semelhante” sugere que:", "opts": ["substâncias polares tendem a interagir melhor com solventes polares, e apolares com apolares.", "todo sólido se dissolve em todo líquido.", "moléculas apolares sempre conduzem eletricidade.", "sal de cozinha se dissolve melhor em óleo do que em água.", "a geometria molecular nunca importa."], "ans": 0, "fb": "Polaridade semelhante favorece interações e solubilidade. A regra é uma previsão inicial. Depois, pergunte quais interações específicas podem ocorrer."}, {"n": 19, "level": "Nível 3 · conexões com Biologia", "q": "Na Figura 1, quando a água envolve Na⁺, a região da água que tende a se aproximar do cátion é:", "opts": ["o lado do oxigênio, parcialmente negativo.", "os hidrogênios, parcialmente negativos.", "o núcleo do sódio, sem carga.", "uma região apolar da água.", "nenhuma parte, pois água não interage com íons."], "ans": 0, "fb": "O oxigênio da água concentra carga parcial negativa e se orienta para Na⁺. Se confundiu, marque na água: Oδ⁻ atrai cátions como Na⁺."}, {"n": 20, "level": "Nível 3 · conexões com Biologia", "q": "Na Figura 1, quando a água interage com Cl⁻, a orientação mais coerente é:", "opts": ["o oxigênio parcialmente negativo apontando para o ânion.", "os hidrogênios parcialmente positivos apontando para o ânion.", "a molécula inteira deixando de ser polar.", "a água formando uma rede metálica.", "o Cl⁻ virando molécula apolar."], "ans": 1, "fb": "Os hidrogênios da água têm carga parcial positiva e se orientam para Cl⁻. Se confundiu, marque na água: Hδ⁺ atrai ânions como Cl⁻."}, {"n": 21, "level": "Nível 3 · conexões com Biologia", "q": "Na Figura 2, íons como Na⁺ e Cl⁻ dependem de canais ou transportadores porque:", "opts": ["são apolares e atravessam qualquer região da membrana.", "são carregados e têm dificuldade de atravessar o interior apolar da bicamada.", "não interagem com água.", "são sempre gases em temperatura ambiente.", "não participam de fenômenos celulares."], "ans": 1, "fb": "Íons carregados atravessam mal o interior apolar da bicamada sem proteínas. Relacione carga, hidratação e interior apolar: por isso canais e transportadores são importantes."}, {"n": 22, "level": "Nível 3 · conexões com Biologia", "q": "Ainda na Figura 2, O₂ e CO₂ atravessam membranas com mais facilidade que muitos íons porque:", "opts": ["são pequenas moléculas apolares ou pouco polares.", "são redes cristalinas iônicas.", "possuem carga elétrica permanente.", "formam sempre ligações de hidrogênio fortes com lipídios.", "são metais dissolvidos."], "ans": 0, "fb": "Moléculas pequenas e apolares interagem melhor com o interior lipídico. Compare O₂/CO₂ com Na⁺: tamanho pequeno e baixa polaridade favorecem passagem pela bicamada."}, {"n": 23, "level": "Nível 3 · conexões com Biologia", "q": "Na Figura 3, a linha tracejada entre moléculas de água representa:", "opts": ["uma ligação covalente O–H dentro da mesma molécula.", "uma ligação metálica.", "uma ligação de hidrogênio entre regiões polares.", "transferência completa de elétrons.", "ausência de interação química."], "ans": 2, "fb": "A linha tracejada representa interação intermolecular, não ligação covalente. Na Figura 3, diferencie linhas sólidas dentro da molécula e linha tracejada entre moléculas."}, {"n": 24, "level": "Nível 3 · conexões com Biologia", "q": "Sobre DNA e proteínas, é correto afirmar que:", "opts": ["ligações de hidrogênio nunca aparecem em biomoléculas.", "interações polares e ligações de hidrogênio podem ajudar a estabilizar estruturas biológicas.", "toda estrutura biológica é mantida apenas por ligações iônicas.", "moléculas apolares sempre se dissolvem melhor em água que moléculas polares.", "proteínas não possuem grupos polares ou carregados."], "ans": 1, "fb": "Interações polares e ligações de hidrogênio ajudam a estabilizar DNA, proteínas e água. Use rigor: DNA e proteínas não dependem de um único tipo de interação; há ligações covalentes e interações fracas."}, {"n": 25, "level": "Nível 4 · geometria, rede cristalina e propriedades", "q": "A descrição mais rigorosa para o NaCl no estado sólido é:", "opts": ["uma única molécula NaCl isolada.", "uma rede cristalina iônica formada por muitos Na⁺ e Cl⁻ organizados.", "uma molécula covalente apolar.", "um gás de átomos neutros separados.", "uma substância mantida apenas por ligações de hidrogênio."], "ans": 1, "fb": "NaCl sólido é melhor representado como rede cristalina iônica de muitos íons. Troque a ideia de “molécula NaCl” por “arranjo repetido de Na⁺ e Cl⁻” quando falar do sólido."}, {"n": 26, "level": "Nível 4 · geometria, rede cristalina e propriedades", "q": "O alto ponto de fusão de muitos compostos iônicos se relaciona principalmente com:", "opts": ["a ausência total de cargas.", "atrações eletrostáticas fortes e repetidas na rede cristalina.", "moléculas apolares muito leves.", "ligações de hidrogênio entre lipídios.", "cancelamento obrigatório de todos os dipolos."], "ans": 1, "fb": "A rede cristalina iônica tem muitas atrações eletrostáticas fortes. Ligue propriedade e estrutura: para fundir, é preciso vencer muitas atrações entre cargas opostas."}];
+
+const diagItems = [
+  ['Consigo localizar metais, ametais e gases nobres na tabela periódica.','#rotina','Use a rotina de decisão e o classificador guiado.'],
+  ['Entendo que elétrons de valência são os elétrons mais externos e participam das ligações.','#vocabulario','Revise vocabulário mínimo antes das ligações.'],
+  ['Sei diferenciar átomo neutro, cátion, ânion, molécula e rede cristalina.','#vocabulario','Revise íon, cátion, ânion e rede cristalina.'],
+  ['Entendo que eletronegatividade é a tendência de atrair elétrons em uma ligação.','#covalente','Revise ligação covalente polar e apolar.'],
+  ['Consigo ler fórmulas simples como NaCl, H₂O, O₂, CO₂, CH₄, NH₃ e HCl.','#polaridade','Revise os exemplos de geometria e polaridade.'],
+  ['Consigo explicar por que a água dissolve muitos sais, mas não se mistura bem com óleo.','#bio','Revise água, membranas e hidratação de íons.']
+];
+const vocab = [
+  ['Camada de valência','Região mais externa onde ficam os elétrons que mais participam das ligações.','O oxigênio da água usa elétrons de valência para formar ligações O–H.'],
+  ['Íon','Átomo ou grupo com carga porque perdeu ou ganhou elétrons.','Na⁺ e K⁺ são importantes na comunicação elétrica de células nervosas.'],
+  ['Cátion','Íon positivo, formado quando há perda de elétrons.','Na⁺, K⁺, Ca²⁺ e Mg²⁺ aparecem em fisiologia celular.'],
+  ['Ânion','Íon negativo, formado quando há ganho de elétrons.','Cl⁻ ajuda no equilíbrio osmótico e elétrico.'],
+  ['Eletronegatividade','Capacidade de um átomo atrair elétrons compartilhados.','O oxigênio atrai mais elétrons que o hidrogênio na água.'],
+  ['Polaridade','Distribuição desigual de cargas em uma ligação ou molécula.','A polaridade da água ajuda a explicar sua ação como solvente.'],
+  ['Rede cristalina','Arranjo repetido de muitos íons ou átomos, não uma molécula isolada.','O sal de cozinha sólido é uma rede de Na⁺ e Cl⁻.']
+];
+
+function qs(s,root=document){return root.querySelector(s)} function qsa(s,root=document){return [...root.querySelectorAll(s)]}
+function initDiag(){
+  const box=qs('#diagList'); if(!box) return;
+  box.innerHTML = diagItems.map((d,i)=>`<div class="diagnostic-item" data-i="${i}"><strong>${d[0]}</strong><div class="diag-buttons"><button data-v="2">sei</button><button data-v="1">quase sei</button><button data-v="0">preciso rever</button></div></div>`).join('');
+  box.addEventListener('click',e=>{if(!e.target.matches('button'))return; const item=e.target.closest('.diagnostic-item'); qsa('button',item).forEach(b=>b.classList.remove('selected')); e.target.classList.add('selected'); updatePlan();});
+  updatePlan();
+}
+function updatePlan(){
+  const plan=qs('#diagPlan'), links=qs('.plan-links',plan); let weak=[];
+  qsa('.diagnostic-item').forEach((it,i)=>{ const sel=qs('button.selected',it); if(sel && Number(sel.dataset.v)<2) weak.push([i,Number(sel.dataset.v)]); });
+  if(!weak.length){ plan.querySelector('p').textContent='Marque “quase sei” ou “preciso rever” para receber um roteiro. Se tudo estiver seguro, siga para o vocabulário e para as simulações.'; links.innerHTML='<a href="#vocabulario">começar revisão leve</a><a href="#quiz">tentar questionário</a>'; return;}
+  plan.querySelector('p').textContent = weak.length>=3 ? 'Três ou mais pontos precisam de revisão. Recomendação: comece pelo vocabulário e avance com calma.' : 'Revisão pontual recomendada para os itens marcados.';
+  links.innerHTML = weak.map(([i])=>`<a href="${diagItems[i][1]}">${diagItems[i][2]}</a>`).join('');
+}
+function initFlash(){
+ const f=qs('#flashcards'); if(!f) return;
+ f.innerHTML=vocab.map(v=>`<div class="flash"><strong>${v[0]}</strong><div class="back"><p>${v[1]}</p><small><b>Biologia:</b> ${v[2]}</small></div></div>`).join('');
+ f.addEventListener('click',e=>{const c=e.target.closest('.flash'); if(c)c.classList.toggle('open')});
+}
+
+function initEnergy(){
+ const svg=qs('#energySvg'); if(!svg)return;
+ const path=qs('#energyCurve'), dot=qs('#energyDot'), range=qs('#energyRange');
+ const pts=[]; const W=620,H=300,pad=55; const min=-1.1,max=2.4;
+ function U(r){return 4*(Math.pow(1/r,12)-Math.pow(1/r,6));}
+ for(let i=0;i<260;i++){let r=.72+i*(3.2-.72)/259; let u=Math.max(min,Math.min(max,U(r))); let x=pad+(r-.72)/(3.2-.72)*(W-2*pad); let y=250-(u-min)/(max-min)*205; pts.push([x,y]);}
+ path.setAttribute('d','M '+pts.map(p=>p.map(x=>x.toFixed(1)).join(' ')).join(' L '));
+ function upd(){let r=+range.value,u=U(r),uc=Math.max(min,Math.min(max,u)); let x=pad+(r-.72)/(3.2-.72)*(W-2*pad); let y=250-(uc-min)/(max-min)*205; dot.setAttribute('cx',x); dot.setAttribute('cy',y); qs('#distOut').textContent=r.toFixed(2); qs('#uOut').textContent=u.toFixed(2); qs('#stableOut').textContent=u<-0.65?'mais estável':(u>0?'repulsão forte':'aproximação');}
+ range.addEventListener('input',upd); upd();
+}
+
+function drawIonic(mode='solid'){
+ const svg=qs('#ionicSvg'); if(!svg) return;
+ let html='';
+ if(mode==='solid'||mode==='shear'){
+   for(let r=0;r<4;r++) for(let c=0;c<6;c++){let pos=(r+c)%2, x=95+c*78+(mode==='shear'&&r%2?25:0), y=55+r*58; html+=`<g class="lattice-cell ${r%2?'odd':''}"><circle cx="${x}" cy="${y}" r="24" fill="${pos?'#e94942':'#246bb2'}"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#fff" font-weight="950">${pos?'Cl⁻':'Na⁺'}</text></g>`;}
+   html += mode==='solid'?`<text x="310" y="310" text-anchor="middle" fill="#607086" font-weight="800">íons presos na rede: não conduzem bem no sólido</text>`:`<text x="310" y="310" text-anchor="middle" fill="#c2410c" font-weight="900">deslocamento aproxima cargas iguais: repulsão e fratura</text>`;
+ } else {
+   const ions=[['Na⁺',210,145,'#246bb2'],['Cl⁻',420,145,'#e94942']];
+   ions.forEach(i=>{html+=`<circle cx="${i[1]}" cy="${i[2]}" r="34" fill="${i[3]}"/><text x="${i[1]}" y="${i[2]+7}" text-anchor="middle" fill="#fff" font-weight="950">${i[0]}</text>`;});
+   for(let i=0;i<12;i++){let x=80+(i*47)%520, y=55+((i*83)%220); html+=waterMol(x,y,i%2?25:-25);}
+   html+=`<text x="310" y="310" text-anchor="middle" fill="#0b8f64" font-weight="900">íons hidratados e móveis: solução pode conduzir</text>`;
+ }
+ svg.innerHTML=html;
+ qs('#ionicText').textContent = mode==='solid'?'No sólido, há íons, mas eles estão presos na rede. Por isso, em geral, não conduzem eletricidade.':mode==='water'?'Em água, as regiões polares da água estabilizam os íons. Cargas móveis permitem condução elétrica.':'Quando camadas deslocam e aproximam cargas iguais, a repulsão pode romper a rede: sólidos iônicos são duros, mas quebradiços.';
+}
+function waterMol(x,y,rot=0){return `<g class="water" transform="translate(${x} ${y}) rotate(${rot})"><circle cx="0" cy="0" r="11" fill="#e94942"/><circle cx="-14" cy="12" r="7" fill="#fff" stroke="#8aa4be"/><circle cx="14" cy="12" r="7" fill="#fff" stroke="#8aa4be"/></g>`}
+function initIonic(){
+ qsa('[data-ionic]').forEach(b=>b.addEventListener('click',()=>{qsa('[data-ionic]').forEach(x=>x.classList.remove('active'));b.classList.add('active');drawIonic(b.dataset.ionic)})); drawIonic('solid');
+}
+
+const bondData={'H-H':['H','H','covalente apolar','Átomos iguais compartilham o par eletrônico de forma aproximadamente equilibrada.'], 'O=O':['O','O','covalente apolar','Os dois átomos são iguais; a ligação O=O é apolar.'], 'H-Cl':['Hδ⁺','Clδ⁻','covalente polar','O cloro atrai mais o par eletrônico; há deslocamento de densidade para o Cl.'], 'O-H':['Hδ⁺','Oδ⁻','covalente polar','O oxigênio atrai mais os elétrons; ligações O–H aparecem em água e biomoléculas.']};
+function drawBond(k='H-H'){
+ const svg=qs('#bondSvg'); if(!svg)return; const d=bondData[k];
+ let arrow=d[2].includes('polar')&& !d[2].includes('apolar')?`<line x1="285" y1="205" x2="370" y2="205" stroke="#6d4fd7" stroke-width="5" marker-end="url(#arr)"/><text x="330" y="226" text-anchor="middle" fill="#6d4fd7" font-weight="900">dipolo</text>`:'';
+ svg.innerHTML=`<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d4fd7"/></marker></defs><circle cx="220" cy="145" r="55" fill="#e8f3ff" stroke="#246bb2" stroke-width="4"/><circle cx="400" cy="145" r="55" fill="#eef9f8" stroke="#0b8f64" stroke-width="4"/><line x1="275" y1="145" x2="345" y2="145" stroke="#0d2745" stroke-width="6"/><circle cx="297" cy="145" r="8" fill="#6d4fd7"/><circle cx="323" cy="145" r="8" fill="#6d4fd7"/><text x="220" y="156" text-anchor="middle" font-size="32" font-weight="950" fill="#246bb2">${d[0]}</text><text x="400" y="156" text-anchor="middle" font-size="32" font-weight="950" fill="#0b8f64">${d[1]}</text>${arrow}`;
+ qs('#bondText').innerHTML=`<strong>${d[2]}</strong><br>${d[3]}`;
+}
+function initBond(){
+ qsa('[data-bond]').forEach(b=>b.addEventListener('click',()=>{qsa('[data-bond]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); drawBond(b.dataset.bond)})); drawBond();
+}
+
+const molInfo={
+ H2O:['Água · H₂O','Ligações O–H polares + geometria angular. Os dipolos não se cancelam.','Resultado: molécula polar.','angular'],
+ CO2:['Dióxido de carbono · CO₂','Cada ligação C=O é polar, mas a molécula é linear e simétrica.','Resultado: dipolos se cancelam; molécula apolar.','linear'],
+ CH4:['Metano · CH₄','Ligações C–H pouco polares e geometria tetraédrica simétrica.','Resultado: molécula usualmente tratada como apolar.','tetra'],
+ NH3:['Amônia · NH₃','Ligações N–H polares + geometria piramidal.','Resultado: molécula polar.','piramidal']
+};
+function drawMol(k='H2O'){
+ const svg=qs('#molSvg'); if(!svg)return; const m=molInfo[k]; let html='';
+ if(m[3]==='angular') html=`<circle cx="310" cy="155" r="38" fill="#e94942"/><text x="310" y="166" text-anchor="middle" fill="#fff" font-weight="950">O</text><circle cx="220" cy="245" r="28" fill="#fff" stroke="#8aa4be"/><text x="220" y="255" text-anchor="middle" font-weight="900">H</text><circle cx="400" cy="245" r="28" fill="#fff" stroke="#8aa4be"/><text x="400" y="255" text-anchor="middle" font-weight="900">H</text><line x1="284" y1="182" x2="242" y2="224" stroke="#0d2745" stroke-width="5"/><line x1="336" y1="182" x2="378" y2="224" stroke="#0d2745" stroke-width="5"/><path d="M260 215 Q310 115 360 215" fill="none" stroke="#6d4fd7" stroke-width="5" marker-end="url(#arr2)"/>`;
+ if(m[3]==='linear') html=`<circle cx="210" cy="170" r="36" fill="#e94942"/><text x="210" y="181" text-anchor="middle" fill="#fff" font-weight="950">O</text><circle cx="310" cy="170" r="32" fill="#333"/><text x="310" y="181" text-anchor="middle" fill="#fff" font-weight="950">C</text><circle cx="410" cy="170" r="36" fill="#e94942"/><text x="410" y="181" text-anchor="middle" fill="#fff" font-weight="950">O</text><line x1="246" y1="170" x2="278" y2="170" stroke="#0d2745" stroke-width="6"/><line x1="342" y1="170" x2="374" y2="170" stroke="#0d2745" stroke-width="6"/><line x1="300" y1="240" x2="220" y2="240" stroke="#6d4fd7" stroke-width="5" marker-end="url(#arr2)"/><line x1="320" y1="240" x2="400" y2="240" stroke="#6d4fd7" stroke-width="5" marker-end="url(#arr2)"/><text x="310" y="270" text-anchor="middle" fill="#607086" font-weight="900">dipolos opostos se cancelam</text>`;
+ if(m[3]==='tetra') html=`<circle cx="310" cy="170" r="35" fill="#333"/><text x="310" y="181" text-anchor="middle" fill="#fff" font-weight="950">C</text>${[[240,105],[380,105],[240,245],[380,245]].map((p,i)=>`<line x1="310" y1="170" x2="${p[0]}" y2="${p[1]}" stroke="#0d2745" stroke-width="5"/><circle cx="${p[0]}" cy="${p[1]}" r="26" fill="#fff" stroke="#8aa4be"/><text x="${p[0]}" y="${p[1]+8}" text-anchor="middle" font-weight="900">H</text>`).join('')}<text x="310" y="310" text-anchor="middle" fill="#607086" font-weight="900">simetria → baixa polaridade resultante</text>`;
+ if(m[3]==='piramidal') html=`<circle cx="310" cy="150" r="36" fill="#246bb2"/><text x="310" y="161" text-anchor="middle" fill="#fff" font-weight="950">N</text>${[[230,245],[390,245],[310,245]].map((p,i)=>`<line x1="310" y1="150" x2="${p[0]}" y2="${p[1]}" stroke="#0d2745" stroke-width="5"/><circle cx="${p[0]}" cy="${p[1]}" r="26" fill="#fff" stroke="#8aa4be"/><text x="${p[0]}" y="${p[1]+8}" text-anchor="middle" font-weight="900">H</text>`).join('')}<path d="M310 235 C305 190 305 165 310 125" fill="none" stroke="#6d4fd7" stroke-width="5" marker-end="url(#arr2)"/>`;
+ svg.innerHTML=`<defs><marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d4fd7"/></marker></defs>${html}`;
+ qs('#molTitle').textContent=m[0]; qs('#molDesc').textContent=m[1]; qs('#molResult').textContent=m[2];
+}
+function initMol(){
+ qsa('[data-mol]').forEach(b=>b.addEventListener('click',()=>{qsa('[data-mol]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); drawMol(b.dataset.mol)})); drawMol();
+}
+
+const classify={NaCl:'Metal + ametal: forma Na⁺ e Cl⁻. Classificação provável: iônica; no sólido, rede cristalina.',MgO:'Metal + ametal: Mg²⁺ e O²⁻. Classificação provável: iônica; rede forte e alto ponto de fusão.',O2:'Átomos iguais: diferença de eletronegatividade nula. Ligação covalente apolar.',HCl:'Ametais diferentes; Cl atrai mais o par eletrônico. Ligação covalente polar.',H2O:'Ligações O–H polares e geometria angular. Molécula polar.',CO2:'Ligações C=O polares, mas geometria linear cancela dipolos. Molécula apolar.',CH4:'Ligações C–H pouco polares e geometria tetraédrica simétrica. Molécula apolar.',NH3:'Ligações N–H polares e geometria piramidal. Molécula polar.'};
+function initClassifier(){const s=qs('#classifySelect'); if(!s)return; function u(){qs('#classifyResult').textContent=classify[s.value]} s.addEventListener('change',u); u();}
+
+function drawBio(){
+ const hyd=qs('#hydrationSvg'); if(hyd){let html=`<rect x="0" y="210" width="760" height="150" fill="#d8f2ff"/><circle cx="230" cy="170" r="42" fill="#246bb2"/><text x="230" y="183" text-anchor="middle" fill="#fff" font-size="24" font-weight="950">Na⁺</text><circle cx="530" cy="170" r="42" fill="#e94942"/><text x="530" y="183" text-anchor="middle" fill="#fff" font-size="24" font-weight="950">Cl⁻</text>`; [[150,90,-20],[110,180,20],[300,90,25],[300,220,-25],[455,95,160],[455,230,200],[610,95,180],[640,210,160]].forEach(p=>html+=waterMol(p[0],p[1],p[2])); html+=`<text x="230" y="270" text-anchor="middle" fill="#0d2745" font-weight="900">Oδ⁻ voltado para cátion</text><text x="530" y="270" text-anchor="middle" fill="#0d2745" font-weight="900">Hδ⁺ voltados para ânion</text>`; hyd.innerHTML=html;}
+ const mem=qs('#membraneSvg'); if(mem){let html=''; for(let x=55;x<720;x+=34){html+=`<line x1="${x}" y1="115" x2="${x}" y2="170" stroke="#d89b31" stroke-width="6"/><circle cx="${x}" cy="100" r="13" fill="#54a6d8"/><line x1="${x}" y1="245" x2="${x}" y2="190" stroke="#d89b31" stroke-width="6"/><circle cx="${x}" cy="260" r="13" fill="#54a6d8"/>`;} html+=`<rect x="335" y="92" width="62" height="178" rx="24" fill="#8b5cf6"/><text x="366" y="190" text-anchor="middle" fill="#fff" font-size="30">↓</text><circle cx="175" cy="70" r="19" fill="#246bb2"/><text x="175" y="77" text-anchor="middle" fill="#fff" font-weight="900">O₂</text><circle cx="245" cy="70" r="19" fill="#6d4fd7"/><text x="245" y="77" text-anchor="middle" fill="#fff" font-weight="900">CO₂</text><circle cx="510" cy="75" r="22" fill="#246bb2"/><text x="510" y="83" text-anchor="middle" fill="#fff" font-weight="900">Na⁺</text><text x="380" y="320" text-anchor="middle" fill="#607086" font-weight="900">interior apolar dificulta íons; canal permite passagem seletiva</text>`; mem.innerHTML=html;}
+ const hb=qs('#hbondSvg'); if(hb){let html=`<text x="185" y="55" text-anchor="middle" font-weight="900" fill="#12416f">Dentro da molécula</text><text x="570" y="55" text-anchor="middle" font-weight="900" fill="#12416f">Entre moléculas</text><line x1="90" y1="170" x2="250" y2="170" stroke="#0d2745" stroke-width="6"/><text x="170" y="205" text-anchor="middle" fill="#607086" font-weight="900">ligação covalente</text>${waterMol(170,150,0)}${waterMol(520,145,20)}${waterMol(630,185,-25)}<line x1="540" y1="165" x2="610" y2="177" stroke="#f59e0b" stroke-dasharray="8 8" stroke-width="5"/><text x="575" y="225" text-anchor="middle" fill="#607086" font-weight="900">ligação de hidrogênio</text><rect x="270" y="270" width="220" height="52" rx="18" fill="#e9faf5" stroke="#bfe6e2"/><text x="315" y="304" text-anchor="middle" font-weight="950">A</text><line x1="345" y1="299" x2="420" y2="299" stroke="#f59e0b" stroke-dasharray="7 7" stroke-width="4"/><text x="450" y="304" text-anchor="middle" font-weight="950">T</text>`; hb.innerHTML=html;}
+}
+function initBio(){
+ qsa('[data-bio]').forEach(b=>b.addEventListener('click',()=>{qsa('[data-bio]').forEach(x=>x.classList.remove('active'));b.classList.add('active');qsa('.bio-panel').forEach(p=>p.classList.remove('active'));qs('#bio-'+b.dataset.bio).classList.add('active')})); drawBio();
+}
+
+function initQuiz(){
+ const root=qs('#quizList'); if(!root)return; const saved=JSON.parse(localStorage.getItem('bioBondQuiz')||'{}');
+ root.innerHTML=QUESTIONS.map(q=>`<div class="quiz-item" data-q="${q.n}"><span class="tag">${q.level}</span><h4>${q.n}. ${q.q}</h4><div class="answers">${q.opts.map((o,i)=>`<button data-i="${i}">${String.fromCharCode(65+i)}) ${o}</button>`).join('')}</div><div class="feedback"></div></div>`).join('');
+ function applySaved(){Object.entries(saved).forEach(([n,i])=>mark(Number(n),Number(i),false)); score();}
+ function mark(n,i,store=true){const item=qs(`.quiz-item[data-q="${n}"]`); const q=QUESTIONS.find(x=>x.n===n); if(!item||!q)return; qsa('button',item).forEach(b=>{b.disabled=true; b.classList.remove('correct','wrong'); if(+b.dataset.i===q.ans)b.classList.add('correct'); if(+b.dataset.i===i && i!==q.ans)b.classList.add('wrong');}); const fb=qs('.feedback',item); fb.classList.add('show'); fb.innerHTML=(i===q.ans?'<strong>Acertou.</strong> ':'<strong>Errou.</strong> ')+q.fb; if(store){saved[n]=i; localStorage.setItem('bioBondQuiz',JSON.stringify(saved)); score();}}
+ root.addEventListener('click',e=>{if(!e.target.matches('.answers button'))return; const item=e.target.closest('.quiz-item'); mark(+item.dataset.q,+e.target.dataset.i,true);});
+ function score(){let ans=Object.entries(saved).filter(([n,i])=>QUESTIONS.find(q=>q.n==n)?.ans===Number(i)).length; qs('#scoreBox').textContent=`Pontuação: ${ans}/${QUESTIONS.length}`;}
+ qs('#resetQuiz').addEventListener('click',()=>{localStorage.removeItem('bioBondQuiz'); location.reload();});
+ applySaved();
+}
+
+
+/* ===== V17: simulações da tabela de situações biológicas ===== */
+function txt(id,v){const n=qs('#'+id); if(n)n.textContent=v}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function pct(x){return Math.round(x)+'%'}
+function bioWater(x,y,rot=0,s=1){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><circle cx="0" cy="0" r="12" fill="#e94942"/><circle cx="-15" cy="12" r="7" fill="#fff" stroke="#8aa4be"/><circle cx="15" cy="12" r="7" fill="#fff" stroke="#8aa4be"/><text x="0" y="-18" text-anchor="middle" fill="#e94942" font-size="11" font-weight="900">δ−</text><text x="-23" y="28" fill="#246bb2" font-size="10" font-weight="900">δ+</text><text x="17" y="28" fill="#246bb2" font-size="10" font-weight="900">δ+</text></g>`}
+function drawMembraneBase(){let h=''; for(let x=45;x<720;x+=30){h+=`<line x1="${x}" y1="115" x2="${x}" y2="185" stroke="#d89b31" stroke-width="5"/><line x1="${x}" y1="245" x2="${x}" y2="175" stroke="#d89b31" stroke-width="5"/><circle cx="${x}" cy="98" r="12" fill="#54a6d8"/><circle cx="${x}" cy="263" r="12" fill="#54a6d8"/>`} return h+`<rect x="0" y="0" width="760" height="78" fill="#e7f6ff"/><rect x="0" y="292" width="760" height="138" fill="#e7f6ff"/><text x="95" y="42" fill="#246bb2" font-weight="900">meio aquoso externo</text><text x="95" y="350" fill="#246bb2" font-weight="900">citoplasma aquoso</text><text x="380" y="205" text-anchor="middle" fill="#8a5a08" font-weight="900">interior apolar</text>`}
+
+function initBioSimTabs(){
+ qsa('[data-biosim]').forEach(b=>b.addEventListener('click',()=>{qsa('[data-biosim]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); qsa('.bio-sim-panel').forEach(p=>p.classList.remove('active')); const panel=qs('#biosim-'+b.dataset.biosim); if(panel)panel.classList.add('active');}));
+}
+
+function initSoroSim(){
+ const svg=qs('#soroSvg'), conc=qs('#soroConc'), temp=qs('#soroTemp'); if(!svg||!conc||!temp)return;
+ function draw(){
+  const c=+conc.value, t=+temp.value; txt('soroConcOut',c.toFixed(1).replace('.',',')+'%'); txt('soroTempOut',t===0?'baixa':t===1?'média':'alta');
+  let n=Math.round(3+c*5), html=`<rect x="0" y="0" width="760" height="430" fill="#e7f6ff"/><text x="380" y="34" text-anchor="middle" fill="#12416f" font-weight="950">solução aquosa de NaCl: íons hidratados</text>`;
+  for(let i=0;i<n;i++){let x=95+(i*89)%590, y=85+((i*63)%240), isNa=i%2===0; html+=`<circle cx="${x}" cy="${y}" r="28" fill="${isNa?'#246bb2':'#e94942'}"/><text x="${x}" y="${y+7}" text-anchor="middle" fill="#fff" font-weight="950">${isNa?'Na⁺':'Cl⁻'}</text>`; for(let j=0;j<3;j++){let ang=(j*120+(isNa?180:0)+i*19)*Math.PI/180, wx=x+55*Math.cos(ang), wy=y+55*Math.sin(ang); html+=bioWater(wx,wy,(isNa?ang*180/Math.PI+180:ang*180/Math.PI),.78)}}
+  html+=`<line x1="90" y1="378" x2="${90+c*270}" y2="378" stroke="#0b8f64" stroke-width="16" stroke-linecap="round"/><text x="90" y="405" fill="#607086" font-weight="900">íons móveis/condução relativa</text>`;
+  svg.innerHTML=html; txt('soroIonOut',pct(clamp(15+c*38,0,100))); txt('soroHydOut',c<1.4?'alta':'competição'); txt('soroCondOut',pct(clamp(c*48,0,100)));
+  txt('soroStatus', c<0.4?'Poucos íons livres: a condução simulada é baixa, embora cada íon ainda seja estabilizado por água.':c<1.2?'Faixa próxima ao soro fisiológico: Na⁺ e Cl⁻ ficam hidratados e móveis em água polar.':'Muitos íons aumentam a condução, mas a solução fica mais concentrada e não deve ser chamada simplesmente de “igual ao sangue”.');
+ }
+ conc.addEventListener('input',draw); temp.addEventListener('input',draw); draw();
+}
+
+function initNervoSim(){
+ const svg=qs('#nervoSvg'), na=qs('#naOpen'), k=qs('#kOpen'); if(!svg||!na||!k)return;
+ function draw(){
+  let n=+na.value, kv=+k.value; txt('naOut',n+'%'); txt('kOut',kv+'%');
+  let html=`<rect x="0" y="0" width="760" height="430" fill="#f8fbff"/>${drawMembraneBase()}<rect x="345" y="88" width="34" height="190" rx="17" fill="${n>0?'#8b5cf6':'#9ca3af'}"/><rect x="430" y="88" width="34" height="190" rx="17" fill="${kv>0?'#0b8f64':'#9ca3af'}"/><text x="362" y="82" text-anchor="middle" font-weight="900" fill="#6d4fd7">Na⁺</text><text x="447" y="82" text-anchor="middle" font-weight="900" fill="#0b8f64">K⁺</text>`;
+  for(let i=0;i<9;i++){html+=`<circle cx="${70+i*28}" cy="${70+(i%2)*16}" r="14" fill="#246bb2"/><text x="${70+i*28}" y="${75+(i%2)*16}" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">Na⁺</text>`}
+  for(let i=0;i<7;i++){html+=`<circle cx="${485+i*30}" cy="${333-(i%2)*15}" r="14" fill="#0b8f64"/><text x="${485+i*30}" y="${338-(i%2)*15}" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">K⁺</text>`}
+  for(let i=0;i<n/18;i++){html+=`<path d="M ${330+i*8} 82 C ${360+i*3} 145, ${360+i*3} 220, ${380+i*5} 292" fill="none" stroke="#246bb2" stroke-width="4" marker-end="url(#arrN)"/>`}
+  for(let i=0;i<kv/22;i++){html+=`<path d="M ${465+i*8} 292 C ${448+i*3} 225, ${448+i*3} 150, ${430+i*5} 82" fill="none" stroke="#0b8f64" stroke-width="4" marker-end="url(#arrK)"/>`}
+  svg.innerHTML=`<defs><marker id="arrN" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#246bb2"/></marker><marker id="arrK" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b8f64"/></marker></defs>`+html;
+  let pot=clamp(50+n*0.45-kv*0.25,0,100); txt('naFluxOut',pct(n)); txt('kFluxOut',pct(kv)); txt('potOut',pct(pot)); txt('nervoStatus', n>kv?'Entrada simulada de Na⁺ predomina: a diferença elétrica da membrana muda rapidamente. O sinal depende de gradientes, canais e permeabilidade seletiva.':'Saída de K⁺ ou canais pouco abertos reduzem a mudança simulada. A carga só produz sinal quando há separação e movimento controlado pela membrana.');
+ }
+ na.addEventListener('input',draw); k.addEventListener('input',draw); draw();
+}
+
+function initMem2Sim(){
+ const svg=qs('#mem2Svg'), sel=qs('#particleSelect'), ch=qs('#channelOpen'); if(!svg||!sel||!ch)return;
+ const data={O2:['O₂','apolar',15,80,'#246bb2'],CO2:['CO₂','apolar',25,75,'#6d4fd7'],H2O:['H₂O','polar',65,38,'#e94942'],Na:['Na⁺','íon',95,8,'#246bb2'],Cl:['Cl⁻','íon',95,8,'#e94942']};
+ function draw(){
+  const p=data[sel.value], open=+ch.value; txt('particleOut',p[0]); txt('channelOut',open?'aberto':'fechado'); let pass=sel.value==='Na'||sel.value==='Cl' ? (open?70:8) : p[3];
+  let html=`<rect x="0" y="0" width="760" height="430" fill="#f8fbff"/>${drawMembraneBase()}`;
+  if(open) html+=`<rect x="360" y="85" width="58" height="198" rx="25" fill="#8b5cf6"/><text x="389" y="196" text-anchor="middle" fill="#fff" font-size="31" font-weight="950">↓</text>`;
+  html+=`<circle cx="145" cy="70" r="28" fill="${p[4]}"/><text x="145" y="80" text-anchor="middle" fill="#fff" font-weight="950">${p[0]}</text>`;
+  let endX=pass>50?610:(open?410:325), endY=pass>50?330:210;
+  html+=`<path d="M170 78 C260 115, ${endX-90} ${endY-60}, ${endX} ${endY}" fill="none" stroke="${p[4]}" stroke-width="5" stroke-dasharray="${pass<45?'8 9':'0'}" marker-end="url(#arrP)"/><text x="560" y="62" fill="#607086" font-weight="900">probabilidade de passagem: ${Math.round(pass)}%</text>`;
+  svg.innerHTML=`<defs><marker id="arrP" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${p[4]}"/></marker></defs>`+html;
+  txt('polChargeOut',p[1]); txt('barrierOut',p[2]>80?'muito alta':p[2]>50?'alta':'baixa'); txt('passOut',pct(pass)); txt('mem2Status', (sel.value==='Na'||sel.value==='Cl')&&!open?'Íons carregados atravessam mal o interior apolar sem canal ou transportador.':'A passagem fica mais favorável quando a partícula é pequena/apolar ou quando há canal/transportador para partículas carregadas.');
+ }
+ sel.addEventListener('change',draw); ch.addEventListener('input',draw); draw();
+}
+
+function initRespSim(){
+ const svg=qs('#respSvg'), grad=qs('#gradRange'), gas=qs('#gasSelect'); if(!svg||!grad||!gas)return;
+ const props={O2:['O₂','pequeno','0',85,'#246bb2'],CO2:['CO₂','pequeno','0',78,'#6d4fd7'],Na:['Na⁺','pequeno','+1',8,'#246bb2']};
+ function draw(){let g=+grad.value,p=props[gas.value]; txt('gradOut',g<35?'baixo':g<70?'médio':'alto'); txt('gasOut',p[0]); let flux=Math.round(p[3]*g/100); let html=`<rect x="0" y="0" width="760" height="430" fill="#f8fbff"/>${drawMembraneBase()}<text x="380" y="60" text-anchor="middle" fill="#12416f" font-weight="950">difusão depende de gradiente + compatibilidade com interior apolar</text>`;
+  for(let i=0;i<7;i++) html+=`<circle cx="${90+i*42}" cy="${80+(i%2)*30}" r="19" fill="${p[4]}"/><text x="${90+i*42}" y="${87+(i%2)*30}" text-anchor="middle" fill="#fff" font-weight="900">${p[0]}</text>`;
+  for(let i=0;i<Math.max(1,flux/18);i++) html+=`<path d="M ${155+i*42} 118 C 260 160, 430 220, ${555+i*15} 318" fill="none" stroke="${p[4]}" stroke-width="5" marker-end="url(#arrR)"/>`;
+  svg.innerHTML=`<defs><marker id="arrR" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${p[4]}"/></marker></defs>`+html; txt('sizeOut',p[1]); txt('chargeOut',p[2]); txt('fluxOut',pct(flux)); txt('respStatus', gas.value==='Na'?'Mesmo pequeno, Na⁺ é carregado e hidratado; a barreira apolar dificulta passagem direta.':'O₂ e CO₂ são pequenos e globalmente apolares/pouco polares; por isso atravessam membranas com mais facilidade que íons.');
+ }
+ grad.addEventListener('input',draw); gas.addEventListener('change',draw); draw();
+}
+
+function initDnaSim(){
+ const svg=qs('#dnaSvg'), pair=qs('#basePair'), temp=qs('#dnaTemp'); if(!svg||!pair||!temp)return;
+ function draw(){let t=+temp.value, p=pair.value, bonds=p==='GC'?3:p==='AT'?2:0, stable=clamp(bonds*34-t*.55,0,100); txt('baseOut',p==='GC'?'G–C':p==='AT'?'A–T':'incorreto'); txt('dnaTempOut',t<35?'baixa':t<70?'média':'alta');
+  const left=p==='GC'?'G':p==='AT'?'A':'A', right=p==='GC'?'C':p==='AT'?'T':'C';
+  let html=`<rect x="0" y="0" width="760" height="430" fill="#f8fbff"/><path d="M145 60 C80 140,80 265,145 360" fill="none" stroke="#246bb2" stroke-width="9"/><path d="M615 60 C680 140,680 265,615 360" fill="none" stroke="#e94942" stroke-width="9"/>`;
+  for(let y=90;y<=330;y+=55) html+=`<line x1="150" y1="${y}" x2="610" y2="${y}" stroke="#dbe7f6" stroke-width="3"/>`;
+  html+=`<rect x="250" y="155" width="95" height="70" rx="18" fill="#e8f3ff" stroke="#246bb2"/><text x="298" y="199" text-anchor="middle" font-size="34" font-weight="950" fill="#246bb2">${left}</text><rect x="415" y="155" width="95" height="70" rx="18" fill="#fff1f2" stroke="#e94942"/><text x="463" y="199" text-anchor="middle" font-size="34" font-weight="950" fill="#e94942">${right}</text>`;
+  if(bonds){for(let i=0;i<bonds;i++){let y=175+i*18; html+=`<line x1="345" y1="${y}" x2="415" y2="${y}" stroke="#f59e0b" stroke-width="5" stroke-dasharray="8 8"/>`}} else html+=`<line x1="345" y1="190" x2="415" y2="190" stroke="#ef4444" stroke-width="5" stroke-dasharray="4 8"/><text x="380" y="255" text-anchor="middle" fill="#ef4444" font-weight="950">pareamento instável</text>`;
+  html+=`<text x="380" y="390" text-anchor="middle" fill="#607086" font-weight="900">espinha dorsal covalente · pareamento por ligações de hidrogênio</text>`;
+  svg.innerHTML=html; txt('hbondsOut',String(bonds)); txt('specOut',bonds?'alta':'baixa'); txt('dnaStableOut',pct(stable)); txt('dnaStatus', bonds?'O pareamento correto é específico e reversível. G–C tem três ligações de H; A–T tem duas. A espinha dorsal continua covalente.':'Pareamento incorreto perde complementaridade e reduz ligações de hidrogênio; a estabilidade relativa cai.');
+ }
+ pair.addEventListener('change',draw); temp.addEventListener('input',draw); draw();
+}
+
+function initProtSim(){
+ const svg=qs('#protSvg'), ph=qs('#phRange'), env=qs('#envSelect'); if(!svg||!ph||!env)return;
+ function draw(){let p=+ph.value,e=env.value; txt('phOut',p<35?'ácido':p<65?'neutro':'básico'); txt('envOut',e==='water'?'aquoso':e==='membrane'?'interior de membrana':'alta força iônica'); let charge=p<35?'mais +':p<65?'mista':'mais −'; let sol=e==='water'?(p<35||p>65?68:82):e==='membrane'?35:48;
+  let html=`<rect x="0" y="0" width="760" height="430" fill="${e==='membrane'?'#fff7dd':'#e7f6ff'}"/><text x="380" y="34" text-anchor="middle" fill="#12416f" font-weight="950">${e==='membrane'?'ambiente apolar de membrana':'ambiente aquoso'}</text>`;
+  const pts=[[150,190,'#0b8f64','apolar'],[220,140,'#246bb2','+'],[310,185,'#e94942','−'],[390,120,'#8b5cf6','polar'],[480,185,'#0b8f64','apolar'],[570,145,'#246bb2','+'],[620,230,'#e94942','−'],[500,285,'#8b5cf6','polar'],[340,280,'#0b8f64','apolar'],[230,260,'#e94942','−']];
+  html+=`<path d="M ${pts.map((a,i)=>(i?'L':'')+a[0]+' '+a[1]).join(' ')}" fill="none" stroke="#0d2745" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  pts.forEach(a=>html+=`<circle cx="${a[0]}" cy="${a[1]}" r="26" fill="${a[2]}"/><text x="${a[0]}" y="${a[1]+6}" text-anchor="middle" fill="#fff" font-size="13" font-weight="950">${a[3]}</text>`);
+  if(e==='water') for(let i=0;i<8;i++) html+=bioWater(85+i*82,340-((i%2)*26),i*20,.72);
+  if(e==='salt') for(let i=0;i<8;i++) html+=`<circle cx="${105+i*78}" cy="${335-(i%2)*28}" r="18" fill="${i%2?'#e94942':'#246bb2'}"/><text x="${105+i*78}" y="${341-(i%2)*28}" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">${i%2?'Cl⁻':'Na⁺'}</text>`;
+  svg.innerHTML=html; txt('hydrophobOut',e==='membrane'?'favorecido':'oculto'); txt('protChargeOut',charge); txt('protSolOut',pct(sol)); txt('protStatus', e==='water'?'Em água, grupos polares e carregados tendem a ficar expostos, enquanto grupos apolares tendem a se agrupar no interior.':'O ambiente muda quais interações são favorecidas. Proteínas dependem de várias interações: covalentes, iônicas, hidrofóbicas, ligações de H e van der Waals.');
+ }
+ ph.addEventListener('input',draw); env.addEventListener('change',draw); draw();
+}
+
+function initBioTableSims(){initBioSimTabs();initSoroSim();initNervoSim();initMem2Sim();initRespSim();initDnaSim();initProtSim();}
+
+
+/* ===== V18: laboratório 3D com 3Dmol.js ===== */
+const LAB3D_DATA = {
+  H2O: {
+    title:'Água · H₂O',
+    text:'A água é angular. Girar o modelo ajuda a perceber que as ligações O–H não ficam em lados opostos como no CO₂.',
+    geom:'angular',
+    pol:'polar',
+    observe:[
+      'Observe se os três átomos ficam em linha reta ou não.',
+      'Pergunte se os dipolos tenderiam a se cancelar.',
+      'Relacione a forma angular com a ação da água como solvente polar.'
+    ],
+    explain:'A molécula é polar porque as ligações O–H são polares e a geometria angular impede o cancelamento dos dipolos.',
+    q:'Ao girar H₂O, qual característica explica melhor sua polaridade?',
+    opts:['A molécula é linear e os dipolos se cancelam.','A molécula é angular e os dipolos não se cancelam.','A água é iônica, por isso é polar.','Os átomos de hidrogênio são mais eletronegativos que o oxigênio.'],
+    ans:1,
+    fb:'A água tem ligações O–H polares e geometria angular. Isso faz com que a soma vetorial dos dipolos não seja zero.',
+    xyz:`3
+water
+O 0.000 0.000 0.000
+H 0.758 0.000 0.504
+H -0.758 0.000 0.504`,
+    style:'stickball'
+  },
+  CO2: {
+    title:'Dióxido de carbono · CO₂',
+    text:'CO₂ possui ligações C=O polares, mas sua geometria linear faz com que os dipolos apontem em sentidos opostos e se cancelem.',
+    geom:'linear',
+    pol:'apolar no conjunto',
+    observe:[
+      'Gire o modelo e veja que os átomos estão alinhados.',
+      'Imagine uma seta de dipolo saindo do carbono para cada oxigênio.',
+      'Como as setas têm o mesmo tamanho e sentidos opostos, elas se cancelam.'
+    ],
+    explain:'CO₂ é um exemplo clássico de molécula apolar formada por ligações polares. O fator decisivo é a geometria linear e simétrica.',
+    q:'Por que CO₂, apesar de ter ligações polares C=O, é apolar no conjunto?',
+    opts:['Porque o carbono não faz ligação covalente.','Porque é linear e os dipolos das duas ligações se cancelam.','Porque o oxigênio é menos eletronegativo que o carbono.','Porque o CO₂ é um composto iônico.'],
+    ans:1,
+    fb:'A geometria linear é decisiva. Cada ligação C=O é polar, mas a molécula inteira é apolar porque os dipolos se anulam.',
+    xyz:`3
+co2
+O -1.160 0.000 0.000
+C 0.000 0.000 0.000
+O 1.160 0.000 0.000`,
+    style:'stickball'
+  },
+  NH3: {
+    title:'Amônia · NH₃',
+    text:'NH₃ tem geometria piramidal trigonal. O par de elétrons não ligante no nitrogênio altera a forma e contribui para a polaridade da molécula.',
+    geom:'piramidal trigonal',
+    pol:'polar',
+    observe:[
+      'Observe que o nitrogênio não fica no mesmo plano dos três hidrogênios.',
+      'A forma lembra uma pirâmide, e não um triângulo plano.',
+      'A distribuição espacial dos dipolos favorece uma resultante não nula.'
+    ],
+    explain:'NH₃ é polar porque as ligações N–H são polares e a geometria piramidal não permite cancelamento completo dos dipolos.',
+    q:'O que o modelo 3D de NH₃ ajuda você a perceber?',
+    opts:['Que NH₃ é linear e apolar.','Que NH₃ tem geometria piramidal e é polar.','Que NH₃ é uma rede cristalina.','Que NH₃ conduz eletricidade no estado puro por ter íons livres.'],
+    ans:1,
+    fb:'O 3D mostra a geometria piramidal trigonal. Como há assimetria espacial, a molécula apresenta polaridade.',
+    xyz:`4
+ammonia
+N 0.000 0.000 0.120
+H 0.940 0.000 -0.260
+H -0.470 0.814 -0.260
+H -0.470 -0.814 -0.260`,
+    style:'stickball'
+  },
+  CH4: {
+    title:'Metano · CH₄',
+    text:'CH₄ tem geometria tetraédrica. Girar a estrutura ajuda a perceber uma distribuição espacial muito simétrica em torno do carbono.',
+    geom:'tetraédrica',
+    pol:'apolar no conjunto',
+    observe:[
+      'Veja que os quatro hidrogênios não estão no mesmo plano.',
+      'A forma tridimensional é tetraédrica.',
+      'A simetria faz com que a molécula seja tratada como apolar.'
+    ],
+    explain:'No metano, a geometria tetraédrica e a baixa polaridade das ligações C–H levam a uma molécula globalmente apolar.',
+    q:'Ao comparar CH₄ com H₂O, qual afirmação é mais adequada?',
+    opts:['CH₄ é mais polar porque tem mais átomos de hidrogênio.','CH₄ é apolar porque sua geometria é simétrica.','CH₄ é iônico, enquanto H₂O é covalente.','CH₄ tem geometria angular como a água.'],
+    ans:1,
+    fb:'A forma tetraédrica simétrica do CH₄ e a pequena polaridade das ligações C–H levam a uma molécula apolar.',
+    xyz:`5
+methane
+C 0.000 0.000 0.000
+H 0.629 0.629 0.629
+H -0.629 -0.629 0.629
+H -0.629 0.629 -0.629
+H 0.629 -0.629 -0.629`,
+    style:'stickball'
+  },
+  NaCl: {
+    title:'Rede iônica simplificada · NaCl',
+    text:'Aqui o 3D serve para combater um erro comum: no sólido, NaCl é melhor entendido como uma rede cristalina de muitos íons, não como uma única molécula isolada.',
+    geom:'rede cristalina simplificada',
+    pol:'iônico',
+    observe:[
+      'Observe a alternância entre partículas de cargas opostas.',
+      'Note que não há uma “molécula única” isolada como em H₂O ou CO₂.',
+      'Relacione a rede a propriedades como dureza, fragilidade e alta energia de fusão.'
+    ],
+    explain:'No sólido, NaCl é uma rede iônica. Os íons ficam presos na estrutura; por isso, o sólido não conduz bem eletricidade, embora tenha partículas carregadas.',
+    q:'Qual é a leitura mais rigorosa do modelo 3D de NaCl?',
+    opts:['É uma molécula simples Na–Cl igual a H–Cl.','É uma rede cristalina de íons Na⁺ e Cl⁻ organizados no sólido.','É um composto covalente apolar.','É uma molécula polar que forma dipolos.'],
+    ans:1,
+    fb:'No sólido, NaCl é melhor representado como rede cristalina iônica. Isso ajuda a explicar ponto de fusão alto e falta de condução no estado sólido.',
+    xyz:`8
+naclcluster
+Na 0.0 0.0 0.0
+Cl 2.8 0.0 0.0
+Cl 0.0 2.8 0.0
+Cl 0.0 0.0 2.8
+Na 2.8 2.8 0.0
+Na 2.8 0.0 2.8
+Na 0.0 2.8 2.8
+Cl 2.8 2.8 2.8`,
+    style:'sphere'
+  }
+};
+
+let lab3dViewer = null;
+let currentLab3D = 'H2O';
+
+function ensure3DViewer(){
+  const el = qs('#viewer3d');
+  if(!el) return false;
+  if(typeof $3Dmol === 'undefined'){
+    el.innerHTML = '<div class="fallback-3d">A biblioteca 3Dmol.js não carregou. Verifique sua conexão com a internet ao usar esta página no GitHub Pages.</div>';
+    return false;
+  }
+  if(!lab3dViewer){
+    lab3dViewer = $3Dmol.createViewer(el,{backgroundColor:'white'});
+  }
+  return true;
+}
+
+function apply3DStyle(style){
+  if(!lab3dViewer) return;
+  lab3dViewer.setStyle({},{});
+  if(style === 'sphere'){
+    lab3dViewer.setStyle({}, {sphere:{scale:0.55}});
+  } else if(style === 'line'){
+    lab3dViewer.setStyle({}, {line:{linewidth:2}});
+  } else {
+    lab3dViewer.setStyle({}, {stick:{radius:0.16}, sphere:{scale:0.26}});
+  }
+}
+
+function loadLab3D(key){
+  currentLab3D = key;
+  const d = LAB3D_DATA[key];
+  txt('lab3dTitle', d.title);
+  txt('lab3dText', d.text);
+  txt('labGeom', d.geom);
+  txt('labPol', d.pol);
+  txt('labExplain', d.explain);
+  txt('labQuestion', d.q);
+  const obs = qs('#labObserve');
+  if(obs) obs.innerHTML = d.observe.map(x=>`<li>${x}</li>`).join('');
+  const ansBox = qs('#labAnswers');
+  const fb = qs('#labFeedback');
+  if(ansBox){
+    ansBox.innerHTML = d.opts.map((o,i)=>`<button data-labans="${i}">${String.fromCharCode(65+i)}) ${o}</button>`).join('');
+  }
+  if(fb){ fb.classList.remove('show'); fb.textContent=''; }
+
+  const styleSel = qs('#style3d');
+  if(styleSel) styleSel.value = d.style || 'stickball';
+
+  if(ensure3DViewer()){
+    lab3dViewer.clear();
+    lab3dViewer.addModel(d.xyz,'xyz');
+    apply3DStyle(styleSel ? styleSel.value : 'stickball');
+    lab3dViewer.zoomTo();
+    lab3dViewer.render();
+    const spin = qs('#spin3d');
+    if(spin) lab3dViewer.spin(!!spin.checked);
+  }
+}
+
+function initLab3DQuiz(){
+  const ansBox = qs('#labAnswers');
+  if(!ansBox) return;
+  ansBox.addEventListener('click', e => {
+    if(!e.target.matches('button')) return;
+    const d = LAB3D_DATA[currentLab3D];
+    const chosen = Number(e.target.dataset.labans);
+    qsa('button', ansBox).forEach((b,idx)=>{
+      b.disabled = true;
+      b.classList.remove('correct','wrong');
+      if(idx === d.ans) b.classList.add('correct');
+      if(idx === chosen && idx !== d.ans) b.classList.add('wrong');
+    });
+    const fb = qs('#labFeedback');
+    if(fb){
+      fb.innerHTML = (chosen===d.ans?'<strong>Acertou.</strong> ':'<strong>Errou.</strong> ') + d.fb;
+      fb.classList.add('show');
+    }
+  });
+}
+
+function initLab3D(){
+  qsa('[data-mol3d]').forEach(b=>b.addEventListener('click',()=>{
+    qsa('[data-mol3d]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    loadLab3D(b.dataset.mol3d);
+  }));
+  const styleSel = qs('#style3d');
+  if(styleSel){
+    styleSel.addEventListener('change', ()=>{
+      if(ensure3DViewer()){
+        apply3DStyle(styleSel.value);
+        lab3dViewer.render();
+      }
+    });
+  }
+  const spin = qs('#spin3d');
+  if(spin){
+    spin.addEventListener('change', ()=>{
+      if(ensure3DViewer()) lab3dViewer.spin(!!spin.checked);
+    });
+  }
+  const reset = qs('#reset3d');
+  if(reset){
+    reset.addEventListener('click', ()=>{
+      if(ensure3DViewer()){
+        lab3dViewer.zoomTo();
+        lab3dViewer.render();
+      }
+    });
+  }
+  initLab3DQuiz();
+  loadLab3D('H2O');
+}
+
+
+/* ===== V19: modos, checkpoints e biomoléculas 3D ===== */
+function initModes(){
+  document.body.classList.add('student');
+  const s=qs('#studentMode'), t=qs('#teacherMode');
+  if(!s||!t) return;
+  function set(mode){
+    document.body.classList.toggle('student', mode==='student');
+    document.body.classList.toggle('teacher', mode==='teacher');
+    s.classList.toggle('active', mode==='student');
+    t.classList.toggle('active', mode==='teacher');
+    localStorage.setItem('bioBondMode', mode);
+  }
+  s.addEventListener('click',()=>set('student'));
+  t.addEventListener('click',()=>set('teacher'));
+  set(localStorage.getItem('bioBondMode') || 'student');
+}
+function initCheckpoints(){
+  qsa('.checkpoint').forEach(cp=>{
+    cp.addEventListener('click', e=>{
+      if(!e.target.matches('button')) return;
+      const ok = e.target.dataset.correct === 'true';
+      qsa('button', cp).forEach(b=>{
+        b.disabled=true;
+        b.classList.remove('correct','wrong');
+        if(b.dataset.correct==='true') b.classList.add('correct');
+      });
+      if(!ok) e.target.classList.add('wrong');
+      const fb=qs('.cp-feedback', cp);
+      if(fb) fb.classList.add('show');
+    });
+  });
+}
+const BIO3D_DATA = {
+  basepair:{
+    title:'Par A–T simplificado',
+    text:'Modelo simplificado para visualizar que o pareamento entre bases é específico e envolve duas ligações de hidrogênio.',
+    explain:'No DNA, a espinha dorsal é covalente, mas o reconhecimento entre bases envolve ligações de hidrogênio.',
+    q:'O que a linha tracejada entre bases representa?',
+    opts:['Ligação covalente da espinha dorsal.','Ligação de hidrogênio entre regiões polares.','Rede cristalina iônica.','Ausência de interação química.'],
+    ans:1,
+    fb:'A linha tracejada representa ligação de hidrogênio entre regiões polares, não ligação covalente da espinha dorsal.',
+    xyz:`10
+AT simplified
+N -2.0 0.0 0.0
+C -1.4 0.7 0.0
+N -0.6 0.5 0.0
+C -0.4 -0.3 0.0
+C -1.1 -0.9 0.0
+N -1.9 -0.7 0.0
+O 0.9 0.5 0.0
+N 1.5 -0.1 0.0
+C 2.2 0.5 0.0
+O 2.8 -0.1 0.0`,
+    hbonds:[[-0.35,0.2,0.9,0.45],[-0.4,-0.45,1.55,-0.1]]
+  },
+  gc:{
+    title:'Par G–C simplificado',
+    text:'Modelo simplificado com três ligações de hidrogênio. Ajuda a comparar estabilidade relativa com A–T.',
+    explain:'G–C é frequentemente mais estável que A–T porque apresenta três ligações de hidrogênio no pareamento canônico.',
+    q:'Comparado ao A–T, o par G–C canônico apresenta:',
+    opts:['nenhuma ligação de hidrogênio.','uma ligação iônica obrigatória.','três ligações de hidrogênio.','uma rede cristalina.'],
+    ans:2,
+    fb:'O pareamento G–C canônico tem três ligações de hidrogênio, enquanto A–T tem duas.',
+    xyz:`12
+GC simplified
+N -2.2 0.0 0.0
+C -1.6 0.7 0.0
+N -0.8 0.55 0.0
+C -0.45 -0.2 0.0
+N -0.9 -0.9 0.0
+C -1.7 -0.8 0.0
+O 0.75 0.7 0.0
+N 1.3 0.05 0.0
+C 2.0 0.6 0.0
+N 2.55 0.0 0.0
+C 2.0 -0.7 0.0
+O 1.15 -0.65 0.0`,
+    hbonds:[[-0.45,0.45,0.75,0.7],[-0.45,-0.2,1.3,0.05],[-0.9,-0.8,1.15,-0.65]]
+  },
+  peptide:{
+    title:'Peptídeo modelo',
+    text:'Modelo simplificado para mostrar que uma cadeia proteica tem grupos com diferentes polaridades e possíveis interações.',
+    explain:'Proteínas combinam ligações covalentes na cadeia principal com interações fracas entre grupos laterais.',
+    q:'Qual frase é mais rigorosa sobre proteínas?',
+    opts:['A estrutura proteica depende de um único tipo de ligação.','A estrutura envolve ligações covalentes e várias interações fracas.','Proteínas não possuem grupos polares.','Todas as proteínas são redes iônicas.'],
+    ans:1,
+    fb:'A estrutura proteica resulta de ligações covalentes e várias interações fracas, dependendo do ambiente.',
+    xyz:`16
+peptide simplified
+N -3.0 0.0 0.0
+C -2.2 0.4 0.0
+C -1.4 -0.2 0.0
+O -1.3 -1.0 0.0
+N -0.5 0.2 0.0
+C 0.3 0.7 0.0
+C 1.1 0.0 0.0
+O 1.2 -0.8 0.0
+N 2.0 0.3 0.0
+C 2.8 0.7 0.0
+C 3.4 0.0 0.0
+O 3.5 -0.8 0.0
+C -2.4 1.4 0.0
+O 0.3 1.7 0.0
+C 2.9 1.7 0.0
+N 3.7 2.2 0.0`,
+    hbonds:[[-1.3,-1.0,0.3,1.7],[1.2,-0.8,3.7,2.2]]
+  },
+  amphipathic:{
+    title:'Superfície anfipática simplificada',
+    text:'Mostra regiões polares/carregadas e apolares. A distribuição desses grupos influencia solubilidade, dobra e interação com membranas.',
+    explain:'Em água, regiões polares tendem a interagir com o solvente; regiões apolares tendem a se agrupar ou interagir com ambientes apolares.',
+    q:'Em ambiente aquoso, grupos apolares de uma proteína tendem a:',
+    opts:['ficar sempre expostos à água.','agrupar-se no interior ou interagir com regiões apolares.','formar exclusivamente íons livres.','substituir todas as ligações covalentes.'],
+    ans:1,
+    fb:'Regiões apolares tendem a se afastar da água, enquanto grupos polares/carregados interagem melhor com o solvente.',
+    xyz:`14
+amphipathic simplified
+C -2.5 0.0 0.0
+C -1.6 0.8 0.3
+O -0.7 0.2 -0.2
+N 0.2 0.9 0.2
+C 1.1 0.1 -0.2
+C 2.0 0.8 0.2
+O 2.8 0.1 -0.2
+C -1.9 -0.9 0.1
+C -0.8 -1.3 -0.2
+C 0.4 -1.0 0.2
+N 1.4 -1.4 -0.2
+O 2.4 -1.0 0.2
+C -3.2 0.9 -0.2
+C 3.2 1.0 0.3`,
+    hbonds:[[-0.7,0.2,0.2,0.9],[1.4,-1.4,2.4,-1.0]]
+  }
+};
+let bio3dViewer=null, currentBio3D='basepair';
+function ensureBio3DViewer(){
+  const el=qs('#bio3dViewer');
+  if(!el) return false;
+  if(typeof $3Dmol === 'undefined'){
+    el.innerHTML='<div class="fallback-3d">A biblioteca 3Dmol.js não carregou. Verifique a conexão com a internet.</div>';
+    return false;
+  }
+  if(!bio3dViewer) bio3dViewer=$3Dmol.createViewer(el,{backgroundColor:'white'});
+  return true;
+}
+function applyBio3DStyle(style){
+  if(!bio3dViewer) return;
+  bio3dViewer.setStyle({},{});
+  if(style==='sphere') bio3dViewer.setStyle({}, {sphere:{scale:0.45}});
+  else if(style==='line') bio3dViewer.setStyle({}, {line:{linewidth:2}});
+  else bio3dViewer.setStyle({}, {stick:{radius:0.13}, sphere:{scale:0.22}});
+}
+function loadBio3D(key){
+  currentBio3D=key;
+  const d=BIO3D_DATA[key];
+  txt('bio3dTitle',d.title); txt('bio3dText',d.text); txt('bio3dExplain',d.explain); txt('bio3dQuestion',d.q);
+  const ans=qs('#bio3dAnswers'), fb=qs('#bio3dFeedback');
+  if(ans) ans.innerHTML=d.opts.map((o,i)=>`<button data-bio3dans="${i}">${String.fromCharCode(65+i)}) ${o}</button>`).join('');
+  if(fb){fb.classList.remove('show');fb.textContent='';}
+  const styleSel=qs('#bio3dStyle'); if(styleSel) styleSel.value='stickball';
+  if(ensureBio3DViewer()){
+    bio3dViewer.clear();
+    bio3dViewer.addModel(d.xyz,'xyz');
+    applyBio3DStyle('stickball');
+    (d.hbonds||[]).forEach(h=>bio3dViewer.addCylinder({start:{x:h[0],y:h[1],z:0},end:{x:h[2],y:h[3],z:0},radius:0.035,color:'orange',dashed:true}));
+    bio3dViewer.zoomTo(); bio3dViewer.render();
+    const spin=qs('#bio3dSpin'); if(spin) bio3dViewer.spin(!!spin.checked);
+  }
+}
+function initBio3DQuiz(){
+  const ans=qs('#bio3dAnswers');
+  if(!ans) return;
+  ans.addEventListener('click',e=>{
+    if(!e.target.matches('button')) return;
+    const d=BIO3D_DATA[currentBio3D], chosen=Number(e.target.dataset.bio3dans);
+    qsa('button',ans).forEach((b,i)=>{b.disabled=true;b.classList.remove('correct','wrong');if(i===d.ans)b.classList.add('correct');if(i===chosen&&i!==d.ans)b.classList.add('wrong');});
+    const fb=qs('#bio3dFeedback');
+    if(fb){fb.innerHTML=(chosen===d.ans?'<strong>Acertou.</strong> ':'<strong>Errou.</strong> ')+d.fb;fb.classList.add('show');}
+  });
+}
+function initBio3D(){
+  qsa('[data-bio3d]').forEach(b=>b.addEventListener('click',()=>{qsa('[data-bio3d]').forEach(x=>x.classList.remove('active'));b.classList.add('active');loadBio3D(b.dataset.bio3d);}));
+  const style=qs('#bio3dStyle'); if(style) style.addEventListener('change',()=>{if(ensureBio3DViewer()){applyBio3DStyle(style.value);bio3dViewer.render();}});
+  const spin=qs('#bio3dSpin'); if(spin) spin.addEventListener('change',()=>{if(ensureBio3DViewer()) bio3dViewer.spin(!!spin.checked);});
+  const reset=qs('#bio3dReset'); if(reset) reset.addEventListener('click',()=>{if(ensureBio3DViewer()){bio3dViewer.zoomTo();bio3dViewer.render();}});
+  initBio3DQuiz(); loadBio3D('basepair');
+}
+
+
+/* ===== V21: substitui biomoléculas 3D confusas por modelos conceituais corretos ===== */
+const BIOCONCEPT = {
+  at:{
+    title:'Par A–T',
+    text:'Mostra adenina como purina de dois anéis e timina como pirimidina de um anel. As duas ligações de hidrogênio são ligadas a doadores e aceptores corretos.',
+    explain:'No DNA, a adenina (purina) pareia com a timina (pirimidina). A espinha dorsal é fosfato–açúcar–base e o pareamento envolve duas ligações de hidrogênio.',
+    q:'No par A–T, o que representam as linhas tracejadas?',
+    opts:['Ligações covalentes da espinha dorsal.','Ligações de hidrogênio entre regiões polares das bases.','Rede cristalina iônica.','Ausência de interação química.'],
+    ans:1,
+    fb:'As linhas tracejadas representam ligações de hidrogênio entre bases complementares. A espinha dorsal do DNA é covalente.'
+  },
+  gc:{
+    title:'Par G–C',
+    text:'Mostra guanina como purina de dois anéis e citosina como pirimidina. As três ligações de hidrogênio aparecem explicitamente.',
+    explain:'O pareamento G–C canônico tem três ligações de hidrogênio, enquanto A–T tem duas. Além disso, G e A são purinas; C e T são pirimidinas.',
+    q:'Comparado ao par A–T, o par G–C canônico possui:',
+    opts:['uma ligação metálica.','duas ligações iônicas.','três ligações de hidrogênio.','nenhuma interação entre bases.'],
+    ans:2,
+    fb:'G–C apresenta três ligações de hidrogênio no pareamento canônico.'
+  },
+  peptide:{
+    title:'Peptídeo',
+    text:'Mostra a cadeia principal N–Cα–C(=O) repetida, a ligação peptídica e interações N–H···O=C entre segmentos.',
+    explain:'Proteínas possuem uma cadeia principal covalente repetitiva N–Cα–C(=O). A dobra e a organização dependem também de ligações de H, interações iônicas, hidrofóbicas e van der Waals.',
+    q:'Qual frase é mais correta sobre proteínas?',
+    opts:['A estrutura depende de um único tipo de ligação.','A cadeia principal tem ligações covalentes e a dobra envolve várias interações.','Proteínas não têm grupos polares.','Proteínas são sempre redes cristalinas iônicas.'],
+    ans:1,
+    fb:'A estrutura proteica envolve ligações covalentes e várias interações fracas. Não depende de um único tipo de interação.'
+  },
+  surface:{
+    title:'Proteína anfipática',
+    text:'Mostra resíduos laterais apolares, polares e carregados distribuídos sobre uma superfície proteica simplificada.',
+    explain:'A distribuição de grupos laterais apolares, polares e carregados influencia solubilidade, dobra e interação com água, membranas e outras biomoléculas.',
+    q:'Em água, regiões apolares de uma proteína tendem a:',
+    opts:['ficar sempre expostas ao solvente aquoso.','agrupar-se longe da água ou interagir com ambientes apolares.','virar íons livres automaticamente.','substituir todas as ligações covalentes.'],
+    ans:1,
+    fb:'Regiões apolares tendem a evitar o contato com água; regiões polares e carregadas interagem melhor com o solvente.'
+  }
+};
+
+let currentBioConcept = 'at';
+
+
+
+function drawBasePair(type){
+  const svg = qs('#bioConceptSvg'); if(!svg) return;
+  const isGC = type === 'gc';
+  const left = isGC ? 'Guanina (G)' : 'Adenina (A)';
+  const right = isGC ? 'Citosina (C)' : 'Timina (T)';
+  const leftKind = 'purina · 2 anéis';
+  const rightKind = 'pirimidina · 1 anel';
+  const hbondText = isGC ? '3 ligações de hidrogênio' : '2 ligações de hidrogênio';
+  const pairTitle = isGC ? 'Pareamento G–C' : 'Pareamento A–T';
+
+  const hbLines = isGC
+    ? `
+      <line class="concept-hbond" x1="332" y1="178" x2="478" y2="178"/>
+      <line class="concept-hbond" x1="352" y1="220" x2="478" y2="220"/>
+      <line class="concept-hbond" x1="332" y1="262" x2="458" y2="262"/>
+      <text x="400" y="171" text-anchor="middle" class="concept-hbond-label">O6···H–N4</text>
+      <text x="415" y="213" text-anchor="middle" class="concept-hbond-label">N1–H···N3</text>
+      <text x="395" y="255" text-anchor="middle" class="concept-hbond-label">N2–H···O2</text>`
+    : `
+      <line class="concept-hbond" x1="352" y1="190" x2="478" y2="190"/>
+      <line class="concept-hbond" x1="332" y1="245" x2="458" y2="245"/>
+      <text x="415" y="183" text-anchor="middle" class="concept-hbond-label">N6–H···O4</text>
+      <text x="395" y="238" text-anchor="middle" class="concept-hbond-label">N3–H···N1</text>`;
+
+  const leftGroups = isGC
+    ? `
+      <text x="-28" y="-68" class="concept-atom small concept-o">O6</text>
+      <text x="-54" y="52" class="concept-atom small concept-h">N2H₂</text>
+      <text x="4" y="-44" class="concept-atom small concept-n">N7</text>
+      <text x="54" y="-18" class="concept-atom small concept-n">N9</text>
+      <text x="-22" y="14" class="concept-atom small concept-n">N1–H</text>`
+    : `
+      <text x="-48" y="-48" class="concept-atom small concept-h">N6H₂</text>
+      <text x="2" y="-44" class="concept-atom small concept-n">N7</text>
+      <text x="56" y="-18" class="concept-atom small concept-n">N9</text>
+      <text x="-18" y="16" class="concept-atom small concept-n">N1</text>`;
+
+  const rightGroups = isGC
+    ? `
+      <text x="-16" y="-58" class="concept-atom small concept-h">N4H₂</text>
+      <text x="46" y="-6" class="concept-atom small concept-n">N3</text>
+      <text x="-54" y="26" class="concept-atom small concept-o">O2</text>`
+    : `
+      <text x="42" y="-4" class="concept-atom small concept-o">O4</text>
+      <text x="-42" y="16" class="concept-atom small concept-n">N3–H</text>
+      <text x="-10" y="-60" class="concept-atom small concept-o">O2</text>
+      <text x="40" y="52" class="concept-atom small concept-c">CH₃</text>`;
+
+  svg.innerHTML = `
+    <rect x="0" y="0" width="820" height="470" rx="24" fill="#f8fbff"/>
+    <text x="410" y="36" text-anchor="middle" class="concept-label">${pairTitle}: modelo molecular rigoroso simplificado</text>
+    <text x="410" y="58" text-anchor="middle" class="concept-subtitle">purina ligada a pirimidina por ${hbondText.toLowerCase()}</text>
+
+    <!-- left nucleotide -->
+    <g transform="translate(92 196)">
+      <circle cx="0" cy="0" r="20" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
+      <text x="0" y="6" text-anchor="middle" class="concept-residue concept-p">P</text>
+      <line class="concept-bond" x1="20" y1="0" x2="56" y2="0"/>
+      <polygon points="56,0 78,-22 106,-12 106,12 78,22" fill="#dbeafe" stroke="#60a5fa" stroke-width="3"/>
+      <text x="81" y="7" text-anchor="middle" class="concept-subtitle">açúcar</text>
+      <line class="concept-bond" x1="106" y1="0" x2="142" y2="0"/>
+    </g>
+
+    <!-- right nucleotide -->
+    <g transform="translate(728 196)">
+      <circle cx="0" cy="0" r="20" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
+      <text x="0" y="6" text-anchor="middle" class="concept-residue concept-p">P</text>
+      <line class="concept-bond" x1="-20" y1="0" x2="-56" y2="0"/>
+      <polygon points="-56,0 -78,-22 -106,-12 -106,12 -78,22" fill="#dbeafe" stroke="#60a5fa" stroke-width="3"/>
+      <text x="-81" y="7" text-anchor="middle" class="concept-subtitle">açúcar</text>
+      <line class="concept-bond" x1="-106" y1="0" x2="-142" y2="0"/>
+    </g>
+
+    <!-- left base purine -->
+    <g transform="translate(255 205)">
+      <polygon class="concept-ring" points="-70,-26 -46,-60 -4,-60 20,-24 2,12 -46,12"/>
+      <polygon class="concept-ring" points="20,-24 56,-14 66,22 40,48 2,12"/>
+      ${leftGroups}
+      <text x="-2" y="84" text-anchor="middle" class="concept-label">${left}</text>
+      <text x="-2" y="103" text-anchor="middle" class="concept-small">${leftKind}</text>
+    </g>
+
+    <!-- right base pyrimidine -->
+    <g transform="translate(565 205)">
+      <polygon class="concept-ring" points="-60,-34 -18,-60 30,-44 42,2 10,38 -40,24"/>
+      ${rightGroups}
+      <text x="-5" y="84" text-anchor="middle" class="concept-label">${right}</text>
+      <text x="-5" y="103" text-anchor="middle" class="concept-small">${rightKind}</text>
+    </g>
+
+    ${hbLines}
+    <text x="410" y="298" text-anchor="middle" fill="#f59e0b" font-size="16" font-weight="950">${hbondText}</text>
+
+    <rect class="concept-card-note" x="118" y="334" width="584" height="86" rx="18"/>
+    <text x="410" y="364" text-anchor="middle" class="concept-label">Leitura correta</text>
+    <text x="410" y="388" text-anchor="middle" class="concept-small">A e G são purinas; C e T são pirimidinas. A espinha dorsal do DNA é fosfato–açúcar–base.</text>
+    <text x="410" y="409" text-anchor="middle" class="concept-small">O pareamento canônico usa ligações de hidrogênio entre doadores e aceptores específicos.</text>
+  `;
+}
+
+
+
+
+
+function drawPeptideConcept(){
+  const svg = qs('#bioConceptSvg'); if(!svg) return;
+  svg.innerHTML = `
+    <rect x="0" y="0" width="820" height="470" rx="24" fill="#f8fbff"/>
+    <text x="410" y="38" text-anchor="middle" class="concept-label">Peptídeo: cadeia principal N–Cα–C(=O) + interações fracas</text>
+
+    <g transform="translate(75 145)">
+      <!-- backbone -->
+      <line class="concept-bond" x1="20" y1="88" x2="92" y2="88"/>
+      <line class="concept-bond" x1="92" y1="88" x2="168" y2="88"/>
+      <line class="concept-bond" x1="168" y1="88" x2="244" y2="88"/>
+      <line class="concept-bond" x1="244" y1="88" x2="320" y2="88"/>
+      <line class="concept-bond" x1="320" y1="88" x2="396" y2="88"/>
+      <line class="concept-bond" x1="396" y1="88" x2="472" y2="88"/>
+      <line class="concept-bond" x1="472" y1="88" x2="548" y2="88"/>
+
+      <text x="12" y="95" class="concept-atom concept-n">N</text>
+      <text x="82" y="95" class="concept-atom concept-c">Cα</text>
+      <text x="158" y="95" class="concept-atom concept-c">C</text>
+      <text x="234" y="95" class="concept-atom concept-n">N</text>
+      <text x="310" y="95" class="concept-atom concept-c">Cα</text>
+      <text x="386" y="95" class="concept-atom concept-c">C</text>
+      <text x="462" y="95" class="concept-atom concept-n">N</text>
+      <text x="538" y="95" class="concept-atom concept-c">Cα</text>
+
+      <!-- carbonyls -->
+      <line class="concept-double1" x1="168" y1="88" x2="168" y2="35"/>
+      <line class="concept-double2" x1="176" y1="88" x2="176" y2="35"/>
+      <text x="160" y="25" class="concept-atom concept-o">O</text>
+      <line class="concept-double1" x1="396" y1="88" x2="396" y2="35"/>
+      <line class="concept-double2" x1="404" y1="88" x2="404" y2="35"/>
+      <text x="388" y="25" class="concept-atom concept-o">O</text>
+
+      <!-- NH donors -->
+      <text x="0" y="57" class="concept-small">H</text>
+      <line class="concept-bond" x1="16" y1="78" x2="16" y2="60"/>
+      <text x="222" y="57" class="concept-small">H</text>
+      <line class="concept-bond" x1="238" y1="78" x2="238" y2="60"/>
+      <text x="450" y="57" class="concept-small">H</text>
+      <line class="concept-bond" x1="466" y1="78" x2="466" y2="60"/>
+
+      <!-- side chains -->
+      <line class="concept-bond" x1="92" y1="88" x2="92" y2="150"/>
+      <line class="concept-bond" x1="320" y1="88" x2="320" y2="150"/>
+      <line class="concept-bond" x1="548" y1="88" x2="548" y2="150"/>
+      <rect class="concept-sidechain" x="58" y="150" width="68" height="34" rx="12"/><text x="92" y="172" text-anchor="middle" class="concept-small">R₁</text>
+      <rect class="concept-sidechain" x="286" y="150" width="68" height="34" rx="12"/><text x="320" y="172" text-anchor="middle" class="concept-small">R₂</text>
+      <rect class="concept-sidechain" x="514" y="150" width="68" height="34" rx="12"/><text x="548" y="172" text-anchor="middle" class="concept-small">R₃</text>
+
+      <!-- peptide bond labels -->
+      <rect x="176" y="108" width="116" height="28" rx="12" fill="#eef6ff" stroke="#bfdbfe"/>
+      <text x="234" y="126" text-anchor="middle" class="concept-small">ligação peptídica</text>
+      <rect x="404" y="108" width="116" height="28" rx="12" fill="#eef6ff" stroke="#bfdbfe"/>
+      <text x="462" y="126" text-anchor="middle" class="concept-small">ligação peptídica</text>
+
+      <!-- H bonds -->
+      <line class="concept-hbond" x1="16" y1="60" x2="168" y2="25"/>
+      <text x="66" y="41" class="concept-hbond-label">N–H···O=C</text>
+      <line class="concept-hbond" x1="238" y1="60" x2="396" y2="25"/>
+      <text x="296" y="41" class="concept-hbond-label">N–H···O=C</text>
+    </g>
+
+    <rect class="concept-card-note" x="116" y="338" width="592" height="84" rx="18"/>
+    <text x="412" y="366" text-anchor="middle" class="concept-label">Leitura correta</text>
+    <text x="412" y="390" text-anchor="middle" class="concept-small">A cadeia principal repetitiva é N–Cα–C(=O). As ligações peptídicas são covalentes.</text>
+    <text x="412" y="410" text-anchor="middle" class="concept-small">Grupos carbonila, N–H e cadeias laterais permitem interações fracas que ajudam na dobra proteica.</text>
+  `;
+}
+
+
+
+
+
+function drawSurfaceConcept(){
+  const svg = qs('#bioConceptSvg'); if(!svg) return;
+  svg.innerHTML = `
+    <rect x="0" y="0" width="820" height="470" rx="24" fill="#f8fbff"/>
+    <text x="410" y="40" text-anchor="middle" class="concept-label">Proteína anfipática: superfície com grupos laterais distintos</text>
+    <path d="M168 135 C222 85,329 76,398 114 C466 151,565 144,624 197 C675 243,668 333,603 372 C535 412,414 410,330 372 C255 337,160 252,168 135 Z" fill="#edf7ff" stroke="#c7ddff" stroke-width="4"/>
+
+    <!-- hydrophobes -->
+    <circle class="concept-hydrophobe concept-surface-dot" cx="272" cy="164" r="39"/><text x="272" y="157" text-anchor="middle" class="concept-small">Leu</text><text x="272" y="175" text-anchor="middle" class="concept-small">apolar</text>
+    <circle class="concept-hydrophobe concept-surface-dot" cx="356" cy="138" r="39"/><text x="356" y="131" text-anchor="middle" class="concept-small">Val</text><text x="356" y="149" text-anchor="middle" class="concept-small">apolar</text>
+    <circle class="concept-hydrophobe concept-surface-dot" cx="530" cy="312" r="39"/><text x="530" y="305" text-anchor="middle" class="concept-small">Phe</text><text x="530" y="323" text-anchor="middle" class="concept-small">apolar</text>
+
+    <!-- positives -->
+    <circle class="concept-chargeplus concept-surface-dot" cx="245" cy="258" r="41"/><text x="245" y="250" text-anchor="middle" class="concept-small">Lys</text><text x="245" y="268" text-anchor="middle" class="concept-small">+</text>
+    <circle class="concept-chargeplus concept-surface-dot" cx="386" cy="294" r="41"/><text x="386" y="286" text-anchor="middle" class="concept-small">Arg</text><text x="386" y="304" text-anchor="middle" class="concept-small">+</text>
+
+    <!-- negatives -->
+    <circle class="concept-chargeminus concept-surface-dot" cx="520" cy="178" r="41"/><text x="520" y="170" text-anchor="middle" class="concept-small">Asp</text><text x="520" y="188" text-anchor="middle" class="concept-small">−</text>
+    <circle class="concept-chargeminus concept-surface-dot" cx="590" cy="244" r="41"/><text x="590" y="236" text-anchor="middle" class="concept-small">Glu</text><text x="590" y="254" text-anchor="middle" class="concept-small">−</text>
+
+    <!-- neutral polar -->
+    <circle class="concept-group concept-surface-dot" cx="454" cy="128" r="39" fill="#ede9fe"/><text x="454" y="121" text-anchor="middle" class="concept-small">Ser</text><text x="454" y="139" text-anchor="middle" class="concept-small">polar</text>
+    <circle class="concept-group concept-surface-dot" cx="310" cy="322" r="39" fill="#ede9fe"/><text x="310" y="315" text-anchor="middle" class="concept-small">Thr</text><text x="310" y="333" text-anchor="middle" class="concept-small">polar</text>
+
+    <!-- environment arrows -->
+    <path d="M96 96 C146 118,176 176,210 236" fill="none" stroke="#246bb2" stroke-width="4" stroke-dasharray="8 8"/>
+    <text x="94" y="84" class="concept-small">água favorece grupos polares e carregados</text>
+    <path d="M675 101 C647 122,599 145,565 168" fill="none" stroke="#16a34a" stroke-width="4" stroke-dasharray="8 8"/>
+    <text x="570" y="84" class="concept-small">ambientes apolares favorecem resíduos hidrofóbicos</text>
+
+    <rect class="concept-card-note" x="128" y="372" width="570" height="66" rx="18"/>
+    <text x="413" y="398" text-anchor="middle" class="concept-label">Leitura correta</text>
+    <text x="413" y="421" text-anchor="middle" class="concept-small">A distribuição de grupos laterais apolares, polares e carregados influencia solubilidade, dobra e interação com água ou membranas.</text>
+  `;
+}
+
+
+
+function renderBioConcept(key){
+  currentBioConcept = key;
+  const d = BIOCONCEPT[key];
+  txt('bioConceptTitle', d.title);
+  txt('bioConceptText', d.text);
+  txt('bioConceptExplain', d.explain);
+  txt('bioConceptQuestion', d.q);
+  const ans = qs('#bioConceptAnswers');
+  const fb = qs('#bioConceptFeedback');
+  if(ans) ans.innerHTML = d.opts.map((o,i)=>`<button data-bioconceptans="${i}">${String.fromCharCode(65+i)}) ${o}</button>`).join('');
+  if(fb){ fb.classList.remove('show'); fb.textContent=''; }
+  if(key === 'at') drawBasePair('at');
+  if(key === 'gc') drawBasePair('gc');
+  if(key === 'peptide') drawPeptideConcept();
+  if(key === 'surface') drawSurfaceConcept();
+}
+
+function initBio3D(){
+  qsa('[data-bioconcept]').forEach(b=>b.addEventListener('click',()=>{
+    qsa('[data-bioconcept]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderBioConcept(b.dataset.bioconcept);
+  }));
+  const ans = qs('#bioConceptAnswers');
+  if(ans){
+    ans.addEventListener('click', e=>{
+      if(!e.target.matches('button')) return;
+      const d = BIOCONCEPT[currentBioConcept];
+      const chosen = Number(e.target.dataset.bioconceptans);
+      qsa('button', ans).forEach((b,i)=>{
+        b.disabled = true;
+        b.classList.remove('correct','wrong');
+        if(i === d.ans) b.classList.add('correct');
+        if(i === chosen && i !== d.ans) b.classList.add('wrong');
+      });
+      const fb = qs('#bioConceptFeedback');
+      if(fb){
+        fb.innerHTML = (chosen===d.ans?'<strong>Acertou.</strong> ':'<strong>Errou.</strong> ') + d.fb;
+        fb.classList.add('show');
+      }
+    });
+  }
+  renderBioConcept('at');
+}
+
+function initAll(){initModes();initDiag();initFlash();initEnergy();initIonic();initBond();initMol();initLab3D();initBio3D();initCheckpoints();initClassifier();initBio();initBioTableSims();initQuiz();}
+document.addEventListener('DOMContentLoaded',initAll);
+
+/* V21: proteção contra visualizador 3D fora do módulo correto */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.hero .viewer3d, .hero .bio3d-viewer').forEach(function(el){
+    el.innerHTML = '';
+    el.style.display = 'none';
+  });
+});
+
+</script>
+</body>
+</html>
